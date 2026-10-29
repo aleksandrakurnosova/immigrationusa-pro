@@ -270,9 +270,64 @@ ol {
   display: none;
 }
 
+/* ─── Хлебные крошки ─── */
+.crumbs {
+  position: relative;
+  padding-top: 22px;
+  background: var(--cool);
+  box-shadow: 0 0 0 100vmax var(--cool);
+  clip-path: inset(0 -100vmax);
+}
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.crumbs li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.crumbs li + li::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--ink);
+  align-self: center;
+}
+.crumbs a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.crumbs a:hover {
+  color: var(--ink);
+}
+.crumbs [aria-current] {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--accent);
+}
+.crumbs__n {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
 /* ─── Hero ─── */
 .hero {
-  padding-top: clamp(48px, 9vh, 120px);
+  padding-top: 20px;
   padding-bottom: clamp(64px, 10vh, 130px);
   position: relative;
   /* холодный фон на всю ширину окна при ограниченном .wrap */
@@ -309,7 +364,7 @@ ol {
 .hero__meta {
   display: flex;
   justify-content: space-between;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--accent);
   padding-top: 14px;
   margin-bottom: clamp(36px, 6vh, 72px);
 }

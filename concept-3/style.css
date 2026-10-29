@@ -81,6 +81,27 @@ button { font: inherit; color: inherit; }
 .header__cta:hover { background: var(--sage); }
 .burger { display: none; }
 
+/* ─── Хлебные крошки ─── */
+.crumbs {
+  position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 14px var(--gutter);
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  border-bottom: 1px solid var(--line-d);
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.crumbs li { display: inline-flex; align-items: center; gap: 10px; color: rgba(237,239,240,.55); }
+.crumbs li + li::before { content: "/"; color: rgba(237,239,240,.3); }
+.crumbs a { color: rgba(237,239,240,.6); text-decoration: none; transition: color .2s; }
+.crumbs a:hover { color: var(--sage); }
+.crumbs [aria-current] { color: var(--light); }
+.crumbs__n { color: var(--dark); background: var(--sage); padding: 2px 6px; border-radius: 3px; margin-right: 8px; }
+.crumbs__back {
+  flex: none; color: rgba(237,239,240,.7); text-decoration: none; padding: 7px 12px;
+  border: 1px solid var(--line-d); border-radius: var(--r); transition: .2s;
+}
+.crumbs__back:hover { border-color: var(--light); color: var(--light); }
+@media (max-width: 640px) { .crumbs__back { display: none; } }
+
 /* ─── Hero ─── */
 .hero { padding-top: 72px; position: relative; overflow: hidden; }
 .hero::before {
