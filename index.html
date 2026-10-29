@@ -16,7 +16,7 @@
     header { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; border-bottom: 1px solid var(--ink); padding-bottom: 20px; }
     h1 { margin: 0; font-weight: 600; font-size: clamp(28px, 3.4vw, 44px); letter-spacing: -0.03em; line-height: 1.05; }
     header p { margin: 0; color: var(--muted); max-width: 34em; font-size: 15px; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
     .card { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff; transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s; }
     .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -24px rgba(0,0,0,.35); }
     .preview { aspect-ratio: 4 / 3.2; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
@@ -34,24 +34,33 @@
     .p3 .t { font-family: 'Onest', sans-serif; font-weight: 600; font-size: clamp(34px, 3.4vw, 48px); line-height: .98; letter-spacing: -0.05em; }
     .p3 .t span { color: #8db5a3; }
     .p3 small { font-family: ui-monospace, Consolas, monospace; }
+    .p4 { background: linear-gradient(160deg, #f7fdfd, #eef6f2 55%, #f5f2ef); color: #0d0c0c; isolation: isolate; }
+    .p4::before { content: ''; position: absolute; inset: -20%; z-index: -1; background: radial-gradient(40% 40% at 25% 25%, #bfe3d7, transparent 70%), radial-gradient(35% 35% at 80% 45%, #a9cfc3, transparent 70%), radial-gradient(35% 35% at 45% 90%, #f0dfcc, transparent 70%); filter: blur(10px); }
+    .p4 .bar { align-self: center; display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.2)); backdrop-filter: blur(10px) saturate(180%); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255,255,255,.5), 0 10px 24px -14px rgba(19,52,45,.4); }
+    .p4 .bar i { width: 34px; height: 12px; border-radius: 999px; background: rgba(13,12,12,.12); }
+    .p4 .bar i:first-child { background: rgba(255,255,255,.95); box-shadow: 0 2px 6px -2px rgba(19,52,45,.4); }
+    .p4 .t { font-family: 'Noto Serif Display', serif; font-weight: 300; font-size: clamp(34px, 3.2vw, 48px); line-height: .95; letter-spacing: -0.03em; }
+    .p4 .t em { color: #457368; }
     .info { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); flex: 1; }
     .info b { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
     .info p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
     .info .go { margin-top: auto; padding-top: 14px; font-size: 14px; font-weight: 500; display: flex; justify-content: space-between; }
     footer { margin-top: 48px; font-size: 13px; color: var(--muted); }
-    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .preview { aspect-ratio: 16 / 9; } }
+    @media (min-width: 1201px) { .preview .t { font-size: clamp(28px, 2.5vw, 40px); } .p2 .arch { width: 30%; } }
+    @media (max-width: 1200px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .preview { aspect-ratio: 16 / 9; } }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <h1>Ksusha California<br>три концепции сайта</h1>
-      <p>Одна задача и&nbsp;общий набор секций, но&nbsp;три самостоятельных дизайна. Откройте каждую концепцию, сравните на&nbsp;десктопе и&nbsp;телефоне.</p>
+      <h1>Ksusha California<br>концепции сайта</h1>
+      <p>Одна задача и&nbsp;общий набор секций, но&nbsp;четыре самостоятельных дизайна. Откройте каждую концепцию, сравните на&nbsp;десктопе и&nbsp;телефоне.</p>
     </header>
     <div class="grid" id="concepts">
       <a class="card" href="/concept-1">
         <div class="preview p1"><small>01 · Editorial</small><div class="t">Переезд в&nbsp;США&nbsp;— <em>спокойно</em></div></div>
-        <div class="info"><b>Editorial Minimalism</b><p>Ближе всего к&nbsp;Ellis: крупный serif, асимметричная сетка, графит и&nbsp;кирпичный акцент, архитектурный футер.</p><span class="go">Открыть <span>/concept-1 →</span></span></div>
+        <div class="info"><b>Editorial Minimalism</b><p>Ближе всего к&nbsp;Ellis: крупный serif, асимметричная сетка, палитра по&nbsp;мотивам Ellis и&nbsp;стеклянный 3D-самолёт в&nbsp;hero.</p><span class="go">Открыть <span>/concept-1 →</span></span></div>
       </a>
       <a class="card" href="/concept-2">
         <div class="preview p2"><small>02 · California</small><div class="arch"></div><div class="t">Америка <span>ближе</span></div></div>
@@ -60,6 +69,10 @@
       <a class="card" href="/concept-3">
         <div class="preview p3"><small>[ 03 · Premium ]</small><div class="t">Структурно, <span>честно</span></div></div>
         <div class="info"><b>Modern Premium Consulting</b><p>Модульная сетка, тёмные и&nbsp;светлые секции, живой маршрут, фильтр направлений и&nbsp;время в&nbsp;Калифорнии.</p><span class="go">Открыть <span>/concept-3 →</span></span></div>
+      </a>
+      <a class="card" href="/concept-4">
+        <div class="preview p4"><small>04 · Liquid Glass</small><div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="t">Переезд в&nbsp;США&nbsp;— <em>спокойно</em></div></div>
+        <div class="info"><b>Liquid Glass</b><p>Концепция&nbsp;1 на&nbsp;языке Liquid Glass из&nbsp;iOS: стеклянная навигация с&nbsp;линзой, таб-бар на&nbsp;телефоне, стеклянные карточки и&nbsp;форма.</p><span class="go">Открыть <span>/concept-4 →</span></span></div>
       </a>
     </div>
     <footer>Рабочие макеты для выбора направления дизайна. Тексты черновые, контакты задаются в&nbsp;shared/config.js.</footer>
