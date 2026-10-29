@@ -1,0 +1,14 @@
+{
+  "name": "ksusha-california",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ksusha California — три дизайн-концепции одностраничного сайта",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

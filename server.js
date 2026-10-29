@@ -1,0 +1,63 @@
+// Локальный сервер без зависимостей: статика + /api/reels.
+// Запуск: npm run dev → http://localhost:3000
+import { createServer } from 'node:http';
+import { existsSync, statSync, createReadStream } from 'node:fs';
+import { extname, join, normalize, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { handleReelsRequest } from './lib/instagram.js';
+
+const root = resolve(fileURLToPath(new URL('.', import.meta.url)));
+if (existsSync(join(root, '.env'))) process.loadEnvFile(join(root, '.env'));
+
+const PORT = Number(process.env.PORT || 3000);
+const TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.avif': 'image/avif',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+  '.glb': 'model/gltf-binary',
+  '.gltf': 'model/gltf+json',
+  '.bin': 'application/octet-stream',
+};
+const PRIVATE = ['/lib', '/api', '/server.js', '/package.json', '/.env'];
+
+function resolveFile(pathname) {
+  const safe = normalize(decodeURIComponent(pathname)).replace(/^([/\\])+/, '');
+  const target = join(root, safe);
+  if (!target.startsWith(root)) return null;
+  if (existsSync(target) && statSync(target).isFile()) return target;
+  const index = join(target, 'index.html');
+  if (existsSync(index)) return index;
+  return null;
+}
+
+createServer(async (req, res) => {
+  const url = new URL(req.url, `http://${req.headers.host}`);
+
+  if (url.pathname === '/api/reels') {
+    const { status, body } = await handleReelsRequest(url.searchParams);
+    res.writeHead(status, { 'Content-Type': TYPES['.json'], 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify(body));
+    return;
+  }
+
+  const file = PRIVATE.some((p) => url.pathname.startsWith(p)) ? null : resolveFile(url.pathname);
+  if (!file) {
+    res.writeHead(404, { 'Content-Type': TYPES['.html'] });
+    res.end('<!doctype html><meta charset="utf-8"><title>404</title><p>Страница не найдена. <a href="/">На главную</a></p>');
+    return;
+  }
+  res.writeHead(200, { 'Content-Type': TYPES[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+  createReadStream(file).pipe(res);
+}).listen(PORT, () => {
+  console.log(`Ksusha California → http://localhost:${PORT}`);
+  console.log(process.env.IG_ACCESS_TOKEN ? 'Instagram: токен найден' : 'Instagram: токен не задан — Reels покажут пустое состояние');
+});
