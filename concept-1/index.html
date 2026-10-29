@@ -32,7 +32,7 @@
         <a href="#directions">Направления</a>
         <a href="#about">Обо мне</a>
         <a href="#reels">Reels</a>
-        <a class="nav__cta" href="#contact">Записаться на консультацию</a>
+        <a class="nav__cta" href="#form">Записаться на консультацию</a>
       </nav>
       <button class="burger" type="button" aria-label="Меню" aria-expanded="false" data-nav-toggle><span></span><span></span></button>
     </div>
@@ -65,7 +65,7 @@
           Помогаю разобраться в&nbsp;визовых и&nbsp;иммиграционных путях, выбрать подходящий и&nbsp;пройти его без&nbsp;хаоса&nbsp;— от&nbsp;первого разговора до&nbsp;подачи документов.
         </p>
         <div class="hero__actions" data-reveal>
-          <a class="btn" href="#contact">Обсудить мою ситуацию <span aria-hidden="true">→</span></a>
+          <a class="btn" href="#form">Обсудить мою ситуацию <span aria-hidden="true">→</span></a>
           <a class="link" href="#directions">Направления</a>
         </div>
       </div>
@@ -252,6 +252,36 @@
         </ul>
       </div>
     </section>
+    <!-- ЗАЯВКА -->
+    <section class="request" id="form">
+      <div class="wrap request__grid">
+        <div class="request__intro">
+          <span class="label">Заявка</span>
+          <h2 class="h2" data-reveal>Оставьте контакты&nbsp;— <em>я&nbsp;свяжусь с&nbsp;вами</em></h2>
+          <p class="request__note">Пара слов о&nbsp;вашей ситуации поможет подготовиться к&nbsp;разговору.</p>
+        </div>
+        <form class="lead" data-lead-form>
+            <div class="lead__row">
+              <label class="lead__field" for="c1-name"><span>Имя</span>
+                <input id="c1-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" placeholder="Как к вам обращаться">
+              </label>
+              <label class="lead__field" for="c1-phone"><span>Телефон</span>
+                <input id="c1-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+()-s]{7,20}" title="Номер телефона, например +1 555 000 0000" placeholder="+1 (555) 000-0000">
+              </label>
+            </div>
+            <label class="lead__field" for="c1-message"><span>Сообщение</span>
+              <textarea id="c1-message" name="message" rows="4" maxlength="1000" placeholder="Коротко о вашей ситуации и цели"></textarea>
+            </label>
+            <input class="lead__hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="page" value="concept-1">
+            <div class="lead__foot">
+              <button class="btn" type="submit">Отправить <span aria-hidden="true">→</span></button>
+              <p class="lead__status" data-lead-status role="status" aria-live="polite"></p>
+            </div>
+            <p class="lead__legal">Нажимая «Отправить», вы соглашаетесь, что данные будут использованы только для ответа на заявку.</p>
+        </form>
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER -->
@@ -259,7 +289,7 @@
     <div class="wrap">
       <div class="footer__top">
         <p class="footer__claim">Помогаю пройти путь в&nbsp;США осознанно.</p>
-        <a class="btn btn--light" href="#contact">Записаться <span aria-hidden="true">→</span></a>
+        <a class="btn btn--light" href="#form">Записаться <span aria-hidden="true">→</span></a>
       </div>
       <div class="footer__cols">
         <div>
@@ -297,6 +327,7 @@
   <script src="/shared/config.js"></script>
   <script src="/shared/site.js" defer></script>
   <script src="/shared/reels.js" defer></script>
+  <script src="/shared/form.js" defer></script>
   <script type="module" src="/concept-1/hero-plane.js"></script>
 </body>
 </html>

@@ -25,9 +25,9 @@
         <a href="#directions"><i>02</i>Направления</a>
         <a href="#about"><i>03</i>Обо мне</a>
         <a href="#reels"><i>04</i>Reels</a>
-        <a class="nav__cta" href="#contact">Консультация</a>
+        <a class="nav__cta" href="#form">Консультация</a>
       </nav>
-      <a class="header__cta" href="#contact">Консультация <span aria-hidden="true">↗</span></a>
+      <a class="header__cta" href="#form">Консультация <span aria-hidden="true">↗</span></a>
       <button class="burger" type="button" aria-label="Меню" aria-expanded="false" data-nav-toggle><span></span><span></span></button>
     </div>
   </header>
@@ -50,7 +50,7 @@
           <h1 class="hero__title" data-reveal>Иммиграция в&nbsp;США&nbsp;— <span class="accent">структурно,</span> честно и&nbsp;без лишнего шума</h1>
           <p class="hero__lead" data-reveal>Разбираю вашу ситуацию, подбираю подходящую категорию и&nbsp;веду по&nbsp;понятному плану&nbsp;— от&nbsp;первого вопроса до&nbsp;подачи.</p>
           <div class="hero__actions" data-reveal>
-            <a class="btn btn--accent" href="#contact">Записаться на&nbsp;консультацию <span aria-hidden="true">→</span></a>
+            <a class="btn btn--accent" href="#form">Записаться на&nbsp;консультацию <span aria-hidden="true">→</span></a>
             <a class="btn btn--line" data-contact="telegram" href="#contact">Написать в&nbsp;Telegram</a>
           </div>
         </div>
@@ -271,6 +271,40 @@
         </div>
       </div>
     </section>
+    <!-- ЗАЯВКА -->
+    <section class="request dark" id="form">
+      <div class="container request__grid">
+        <div class="request__intro" data-reveal>
+          <p class="mono-label">06 — Заявка</p>
+          <h2 class="request__title">Заявка на&nbsp;консультацию</h2>
+          <ol class="request__steps">
+            <li><span>01</span>Заполните форму</li>
+            <li><span>02</span>Я&nbsp;свяжусь с&nbsp;вами</li>
+            <li><span>03</span>Договоримся о&nbsp;времени разговора</li>
+          </ol>
+        </div>
+        <form class="lead" data-lead-form data-reveal>
+            <div class="lead__row">
+              <label class="lead__field" for="c3-name"><span>Имя</span>
+                <input id="c3-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" placeholder="Как к вам обращаться">
+              </label>
+              <label class="lead__field" for="c3-phone"><span>Телефон</span>
+                <input id="c3-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+()-s]{7,20}" title="Номер телефона, например +1 555 000 0000" placeholder="+1 (555) 000-0000">
+              </label>
+            </div>
+            <label class="lead__field" for="c3-message"><span>Сообщение</span>
+              <textarea id="c3-message" name="message" rows="4" maxlength="1000" placeholder="Коротко о вашей ситуации и цели"></textarea>
+            </label>
+            <input class="lead__hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="page" value="concept-3">
+            <div class="lead__foot">
+              <button class="btn btn--accent" type="submit">Отправить <span aria-hidden="true">→</span></button>
+              <p class="lead__status" data-lead-status role="status" aria-live="polite"></p>
+            </div>
+            <p class="lead__legal">Нажимая «Отправить», вы соглашаетесь, что данные будут использованы только для ответа на заявку.</p>
+        </form>
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER -->
@@ -280,7 +314,7 @@
         <div class="footer__brand">
           <span class="logo__mark" aria-hidden="true">KC</span>
           <p>Персональный консультант по&nbsp;иммиграции в&nbsp;США. Структурно, честно, лично.</p>
-          <a class="btn btn--accent" href="#contact">Записаться <span aria-hidden="true">→</span></a>
+          <a class="btn btn--accent" href="#form">Записаться <span aria-hidden="true">→</span></a>
         </div>
         <div class="footer__col">
           <p class="mono-label">Навигация</p>
@@ -310,6 +344,7 @@
   <script src="/shared/config.js"></script>
   <script src="/shared/site.js" defer></script>
   <script src="/shared/reels.js" defer></script>
+  <script src="/shared/form.js" defer></script>
   <script>
     (function () {
       // Время в Калифорнии

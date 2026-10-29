@@ -24,7 +24,7 @@
         <div class="nav__group nav__group--right">
           <a href="#about">Обо мне</a>
           <a href="#reels">Reels</a>
-          <a class="pill pill--small" href="#contact">Написать мне</a>
+          <a class="pill pill--small" href="#form">Написать мне</a>
         </div>
       </nav>
       <a class="brand" href="#top" aria-label="Ksusha California — наверх">
@@ -52,7 +52,7 @@
         <h1 class="hero__title" data-reveal>Америка ближе, когда рядом тот, кто <em>объяснит каждый шаг</em></h1>
         <p class="hero__lead" data-reveal>Я&nbsp;помогаю разобраться, какой путь в&nbsp;США подходит именно вам, и&nbsp;пройти его спокойно&nbsp;— с&nbsp;понятным планом и&nbsp;живым общением.</p>
         <div class="hero__actions" data-reveal>
-          <a class="pill" href="#contact">Записаться на&nbsp;консультацию</a>
+          <a class="pill" href="#form">Записаться на&nbsp;консультацию</a>
           <a class="text-link" href="#approach">Как я&nbsp;работаю</a>
         </div>
         <p class="hero__tags" data-reveal><span>EB-1</span><span>EB-2</span><span>EB-3</span><span>U4U Re-Parole</span><span>B-2</span></p>
@@ -139,31 +139,31 @@
               <span class="panel__code" aria-hidden="true">EB-1</span>
               <h3>Для тех, чьи достижения говорят сами за&nbsp;себя</h3>
               <p>Иммиграционная категория для людей с&nbsp;выдающимися способностями (EB-1A), признанных исследователей и&nbsp;преподавателей (EB-1B) и&nbsp;руководителей международных компаний (EB-1C). В&nbsp;EB-1A можно подаваться самостоятельно, без работодателя.</p>
-              <a class="text-link" href="#contact">Обсудить мой профиль</a>
+              <a class="text-link" href="#form">Обсудить мой профиль</a>
             </article>
             <article class="panel" role="tabpanel" id="p-eb2" aria-labelledby="t-eb2">
               <span class="panel__code" aria-hidden="true">EB-2</span>
               <h3>Для специалистов с&nbsp;сильным образованием и&nbsp;опытом</h3>
               <p>Категория для обладателей продвинутой степени или исключительных способностей. Путь National Interest Waiver (NIW) позволяет подаваться без работодателя и&nbsp;без процедуры PERM, если ваша работа важна для США.</p>
-              <a class="text-link" href="#contact">Обсудить мой профиль</a>
+              <a class="text-link" href="#form">Обсудить мой профиль</a>
             </article>
             <article class="panel" role="tabpanel" id="p-eb3" aria-labelledby="t-eb3">
               <span class="panel__code" aria-hidden="true">EB-3</span>
               <h3>Когда в&nbsp;США есть работодатель</h3>
               <p>Грин-карта через спонсорство работодателя для квалифицированных работников, специалистов с&nbsp;высшим образованием и&nbsp;других работников. Обычно включает процедуру трудовой сертификации PERM.</p>
-              <a class="text-link" href="#contact">Обсудить мой профиль</a>
+              <a class="text-link" href="#form">Обсудить мой профиль</a>
             </article>
             <article class="panel" role="tabpanel" id="p-u4u" aria-labelledby="t-u4u">
               <span class="panel__code" aria-hidden="true">U4U</span>
               <h3>Продление пароля для участников Uniting for&nbsp;Ukraine</h3>
               <p>Помогаю разобраться в&nbsp;актуальных правилах повторного пароля (re-parole), собрать документы и&nbsp;подготовить заявление в&nbsp;рамках действующих процедур USCIS.</p>
-              <a class="text-link" href="#contact">Задать вопрос</a>
+              <a class="text-link" href="#form">Задать вопрос</a>
             </article>
             <article class="panel" role="tabpanel" id="p-b2" aria-labelledby="t-b2">
               <span class="panel__code" aria-hidden="true">B-2</span>
               <h3>Чтобы приехать к&nbsp;близким или в&nbsp;путешествие</h3>
               <p>Гостевая виза для поездок, отдыха и&nbsp;лечения. Помогаю заполнить анкету DS-160, собрать документы и&nbsp;спокойно подготовиться к&nbsp;собеседованию в&nbsp;консульстве.</p>
-              <a class="text-link" href="#contact">Задать вопрос</a>
+              <a class="text-link" href="#form">Задать вопрос</a>
             </article>
           </div>
         </div>
@@ -248,6 +248,36 @@
         </div>
       </div>
     </section>
+    <!-- ЗАЯВКА -->
+    <section class="request" id="form">
+      <div class="request__card" data-reveal>
+        <div class="request__intro">
+          <p class="eyebrow eyebrow--light">Заявка</p>
+          <h2 class="h2">Расскажите о&nbsp;себе&nbsp;— <em>я&nbsp;свяжусь с&nbsp;вами</em></h2>
+          <p class="request__note">Оставьте имя и&nbsp;телефон. Пара слов о&nbsp;ситуации поможет мне подготовиться к&nbsp;разговору.</p>
+        </div>
+        <form class="lead" data-lead-form>
+            <div class="lead__row">
+              <label class="lead__field" for="c2-name"><span>Имя</span>
+                <input id="c2-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" placeholder="Как к вам обращаться">
+              </label>
+              <label class="lead__field" for="c2-phone"><span>Телефон</span>
+                <input id="c2-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+()-s]{7,20}" title="Номер телефона, например +1 555 000 0000" placeholder="+1 (555) 000-0000">
+              </label>
+            </div>
+            <label class="lead__field" for="c2-message"><span>Сообщение</span>
+              <textarea id="c2-message" name="message" rows="4" maxlength="1000" placeholder="Коротко о вашей ситуации и цели"></textarea>
+            </label>
+            <input class="lead__hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="page" value="concept-2">
+            <div class="lead__foot">
+              <button class="lead__submit" type="submit">Отправить</button>
+              <p class="lead__status" data-lead-status role="status" aria-live="polite"></p>
+            </div>
+            <p class="lead__legal">Нажимая «Отправить», вы соглашаетесь, что данные будут использованы только для ответа на заявку.</p>
+        </form>
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER -->
@@ -282,6 +312,7 @@
   <script src="/shared/config.js"></script>
   <script src="/shared/site.js" defer></script>
   <script src="/shared/reels.js" defer></script>
+  <script src="/shared/form.js" defer></script>
   <script>
     // Вкладки направлений
     (function () {

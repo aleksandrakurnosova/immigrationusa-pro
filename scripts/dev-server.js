@@ -5,6 +5,7 @@ import { existsSync, statSync, createReadStream } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleReelsRequest } from '../lib/instagram.js';
+import { handleLead } from '../lib/lead.js';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 if (existsSync(join(root, '.env'))) process.loadEnvFile(join(root, '.env'));
@@ -45,6 +46,23 @@ createServer(async (req, res) => {
   if (url.pathname === '/api/reels') {
     const { status, body } = await handleReelsRequest(url.searchParams);
     res.writeHead(status, { 'Content-Type': TYPES['.json'], 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify(body));
+    return;
+  }
+
+  if (url.pathname === '/api/lead') {
+    if (req.method !== 'POST') {
+      res.writeHead(405, { Allow: 'POST' });
+      res.end();
+      return;
+    }
+    let raw = '';
+    for await (const chunk of req) {
+      raw += chunk;
+      if (raw.length > 10000) break;
+    }
+    const { status, body } = await handleLead(raw);
+    res.writeHead(status, { 'Content-Type': TYPES['.json'] });
     res.end(JSON.stringify(body));
     return;
   }
