@@ -8,20 +8,27 @@
   const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
   if (brands.some((b) => /Chromium/.test(b.brand))) root.classList.add('lg-refract');
 
-  // ─── Блик, который следует за курсором ───
+  // ─── Блик, который следует за курсором (не чаще одного раза за кадр) ───
   if (!reduce && window.matchMedia('(hover: hover)').matches) {
     let current = null;
+    let pending = null;
+    const update = () => {
+      const e = pending;
+      pending = null;
+      const el = e.target.closest ? e.target.closest('.lg') : null;
+      if (current && current !== el) current.classList.remove('is-lit');
+      current = el;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+      el.classList.add('is-lit');
+    };
     document.addEventListener(
       'pointermove',
       (e) => {
-        const el = e.target.closest && e.target.closest('.lg');
-        if (current && current !== el) current.classList.remove('is-lit');
-        current = el;
-        if (!el) return;
-        const r = el.getBoundingClientRect();
-        el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-        el.style.setProperty('--my', `${e.clientY - r.top}px`);
-        el.classList.add('is-lit');
+        if (!pending) requestAnimationFrame(update);
+        pending = e;
       },
       { passive: true }
     );
