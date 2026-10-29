@@ -1,12 +1,12 @@
 // Локальный сервер без зависимостей: статика + /api/reels.
-// Запуск: npm run dev → http://localhost:3000
+// Запуск: npm run dev → http://localhost:3000 (на Vercel не используется)
 import { createServer } from 'node:http';
 import { existsSync, statSync, createReadStream } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { handleReelsRequest } from './lib/instagram.js';
+import { handleReelsRequest } from '../lib/instagram.js';
 
-const root = resolve(fileURLToPath(new URL('.', import.meta.url)));
+const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 if (existsSync(join(root, '.env'))) process.loadEnvFile(join(root, '.env'));
 
 const PORT = Number(process.env.PORT || 3000);
@@ -27,7 +27,7 @@ const TYPES = {
   '.gltf': 'model/gltf+json',
   '.bin': 'application/octet-stream',
 };
-const PRIVATE = ['/lib', '/api', '/server.js', '/package.json', '/.env'];
+const PRIVATE = ['/lib', '/api', '/scripts', '/package.json', '/.env'];
 
 function resolveFile(pathname) {
   const safe = normalize(decodeURIComponent(pathname)).replace(/^([/\\])+/, '');

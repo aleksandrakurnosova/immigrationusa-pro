@@ -30,7 +30,7 @@ shared/site.js        меню, появление при скролле, под
 shared/reels.js       галерея Reels: загрузка, lazy-load, стрелки, свайп, пустое состояние
 lib/instagram.js      запрос к Instagram API, кеш, продление токена
 api/reels.js          serverless-функция для Vercel (GET /api/reels)
-server.js             локальный сервер: статика + /api/reels
+scripts/dev-server.js локальный сервер для разработки: статика + /api/reels
 ```
 
 ## Контакты
