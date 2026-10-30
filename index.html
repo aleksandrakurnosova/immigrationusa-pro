@@ -8,13 +8,38 @@
   <meta name="theme-color" content="#F7FDFD">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <!-- Шрифты подключаются сразу после первой отрисовки: текст виден мгновенно
+       системным шрифтом и мягко сменяется фирменным (display=swap), а загрузка
+       ~230 КБ шрифтов не задерживает первую отрисовку на медленной сети. -->
+  <script>
+    (function () {
+      var done = false;
+      function load() {
+        if (done) return;
+        done = true;
+        var l = document.createElement('link');
+        l.rel = 'stylesheet';
+        l.href = 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300;1,400&display=swap';
+        document.head.appendChild(l);
+      }
+      // после настоящей первой отрисовки (или через секунду в старых браузерах)
+      setTimeout(load, 1000);
+      try {
+        new PerformanceObserver(function (list) {
+          if (list.getEntriesByName('first-contentful-paint').length) load();
+        }).observe({ type: 'paint', buffered: true });
+      } catch (e) {
+        load();
+      }
+    })();
+  </script>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300;1,400&display=swap"></noscript>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23457368%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Georgia,serif%27 font-size=%2717%27 fill=%27%23fff%27 text-anchor=%27middle%27%3EK%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"
       }
     }
   </script>
@@ -63,24 +88,24 @@
     <!-- 01. ГЛАВНЫЙ ЭКРАН -->
     <section class="hero wrap" id="top">
       <canvas class="hero__visual" data-hero-plane aria-hidden="true"></canvas>
-      <div class="hero__meta" data-reveal>
+      <div class="hero__meta">
         <span class="label">Калифорния, США</span>
       </div>
-      <h1 class="hero__title" data-reveal>
+      <h1 class="hero__title">
         <span class="line">Переезд в&nbsp;США&nbsp;—</span>
         <span class="line line--indent"><em>спокойно,</em> понятно</span>
         <span class="line">и&nbsp;по&nbsp;шагам</span>
       </h1>
       <div class="hero__bottom">
-        <div class="hero__lead" data-reveal>
+        <div class="hero__lead">
           <p>Помогаю с&nbsp;подготовкой визовых и&nbsp;иммиграционных документов в&nbsp;США.</p>
           <p>Не&nbsp;знаете, с&nbsp;чего начать или к&nbsp;кому обратиться? Расскажите о&nbsp;своей ситуации, и&nbsp;мы обсудим ваш запрос и&nbsp;дальнейшие шаги.</p>
         </div>
-        <p class="hero__person" data-reveal>
+        <p class="hero__person">
           <b>Оксана Кавун</b>
           <span>Зарегистрированный иммиграционный консультант в&nbsp;Калифорнии. Адвокатом не&nbsp;являюсь.</span>
         </p>
-        <div class="hero__actions" data-reveal>
+        <div class="hero__actions">
           <a class="btn lg lg--dark" href="#contact">Написать мне <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -278,7 +303,7 @@
       </div>
       <div class="footer__cols lg">
         <div>
-          <h4>Разделы</h4>
+          <h3>Разделы</h3>
           <a href="#top">Главная</a>
           <a href="#directions">Направления</a>
           <a href="#about">Обо мне</a>
@@ -287,14 +312,14 @@
           <a href="#contact">Контакты</a>
         </div>
         <div>
-          <h4>Направления</h4>
+          <h3>Направления</h3>
           <a href="#directions">EB-1</a>
           <a href="#directions">EB-2 / NIW</a>
           <a href="#directions">B-2</a>
           <a href="#directions">U4U / Re-Parole</a>
         </div>
         <div>
-          <h4>Связь</h4>
+          <h3>Связь</h3>
           <a data-contact="telegram" href="#contact">Telegram</a>
           <a data-contact="instagram" href="#contact">Instagram</a>
           <a data-contact="whatsapp" href="#contact">WhatsApp</a>
@@ -315,11 +340,11 @@
     <div class="footer__giant" aria-hidden="true"><span>Ksusha</span> <em>California</em></div>
   </footer>
 
-  <script src="/shared/config.js"></script>
+  <script src="/shared/config.js" defer></script>
   <script src="/shared/site.js" defer></script>
   <script src="/shared/reels.js" defer></script>
   <script src="/shared/form.js" defer></script>
-  <script type="module" src="/assets/hero-plane.js"></script>
   <script src="/assets/liquid-glass.js" defer></script>
+  <script src="/assets/hero-plane-loader.js" defer></script>
 </body>
 </html>

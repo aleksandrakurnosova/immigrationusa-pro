@@ -2,16 +2,8 @@
 // и остаётся справа от текста. За ним тянется объёмный инверсионный след.
 //
 // <canvas data-hero-plane></canvas>
+// Модуль загружается лениво из assets/hero-plane-loader.js.
 import * as THREE from 'three';
-
-function supportsWebGL() {
-  try {
-    const c = document.createElement('canvas');
-    return !!(c.getContext('webgl2') || c.getContext('webgl'));
-  } catch (_) {
-    return false;
-  }
-}
 
 const FLIGHT = 10; // секунд на подлёт
 const FOV = 30;
@@ -380,18 +372,26 @@ function updateTrail(trail, camera, age0, elapsed, fade) {
 
 // ─── Сцена ───
 
-function init(canvas) {
+// Отдаём управление браузеру между тяжёлыми шагами, чтобы не было длинных задач
+const nextTask = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+async function init(canvas) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  // на сенсорных экранах высокая плотность пикселей почти не видна на стекле, а стоит дорого
+  const coarse = window.matchMedia('(pointer: coarse)').matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, coarse ? 1.5 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
 
+  await nextTask();
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(studio(), 0.02).texture;
+  pmrem.dispose();
+  await nextTask();
   scene.add(new THREE.HemisphereLight(0xf7fdfd, 0x6fae9e, 0.35));
   const key = new THREE.DirectionalLight(0xffffff, 0.9);
   key.position.set(-3, 6, 5);
@@ -405,6 +405,7 @@ function init(canvas) {
   rig.add(plane);
   scene.add(rig);
   const trails = exhausts.map(() => createTrail(scene));
+  await nextTask();
 
   // Итоговый ракурс: три четверти снизу, нос вправо-вверх
   const finalNose = new THREE.Vector3(1, 0.42, 0.32).normalize();
@@ -453,21 +454,11 @@ function init(canvas) {
       );
     }
     rig.scale.setScalar(scale);
+    // после посадки цикл остановлен — перерисовываем один кадр под новый размер
+    if (settled) renderFinal();
   }
+  let settled = false;
   new ResizeObserver(resize).observe(canvas);
-  resize();
-
-  const pointer = { x: 0, y: 0 };
-  if (!reduce) {
-    window.addEventListener(
-      'pointermove',
-      (e) => {
-        pointer.x = e.clientX / window.innerWidth - 0.5;
-        pointer.y = e.clientY / window.innerHeight - 0.5;
-      },
-      { passive: true }
-    );
-  }
 
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
   const flightQuat = new THREE.Quaternion();
@@ -491,12 +482,6 @@ function init(canvas) {
     bank.setFromAxisAngle(nose, -0.18 * (1 - u));
     flightQuat.premultiply(bank);
     rig.quaternion.slerpQuaternions(flightQuat, finalQuat, THREE.MathUtils.smootherstep(k, 0.25, 1));
-    if (k >= 1) {
-      // спокойное парение
-      rig.position.y += Math.sin(elapsed * 0.7) * 0.12;
-      rig.rotateX(Math.sin(elapsed * 0.5) * 0.025);
-      rig.rotateY(Math.sin(elapsed * 0.35) * 0.02);
-    }
   }
 
   function sample(time) {
@@ -510,10 +495,29 @@ function init(canvas) {
   }
 
   const clock = new THREE.Clock(false);
-  const cam = { x: 0, y: 0 };
+  camera.lookAt(0, 0, 0);
+
+  // Финальный кадр: самолёт на месте, следа нет. Дальше покачивание и параллакс
+  // делает CSS-трансформация холста — WebGL больше не перерисовывается каждый кадр.
+  function renderFinal() {
+    pose(1, 0);
+    trails.forEach((t) => t.geometry.setDrawRange(0, 0));
+    renderer.render(scene, camera);
+  }
+  function settle() {
+    settled = true;
+    renderer.setAnimationLoop(null);
+    renderFinal();
+    canvas.classList.add('is-settled');
+  }
 
   function render() {
     const elapsed = clock.getElapsedTime();
+    // след растаял — анимация закончена
+    if (elapsed >= FLIGHT + 4.2) {
+      settle();
+      return;
+    }
     const k = Math.min(elapsed / FLIGHT, 1);
     pose(k, elapsed);
     if (k < 1 && elapsed - lastSample > 1 / 40) {
@@ -524,23 +528,27 @@ function init(canvas) {
     const fade = 1 - THREE.MathUtils.smoothstep(elapsed, FLIGHT, FLIGHT + 4);
     if (fade > 0) trails.forEach((t) => updateTrail(t, camera, elapsed, elapsed, fade));
     else trails.forEach((t) => t.geometry.setDrawRange(0, 0));
-
-    cam.x += (pointer.x * 1.4 - cam.x) * 0.04;
-    cam.y += (-pointer.y * 0.9 - cam.y) * 0.04;
-    camera.position.set(cam.x, cam.y, CAMERA_Z);
-    camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);
   }
 
+  resize();
+  // шейдеры компилируются параллельно (KHR_parallel_shader_compile), не блокируя поток
+  pose(0, 0);
+  try {
+    await renderer.compileAsync(scene, camera);
+  } catch (_) {
+    /* старые драйверы — скомпилируется при первом кадре */
+  }
   if (reduce) {
     // статичный кадр: самолёт уже на месте, без следа
-    pose(1, 0);
-    renderer.render(scene, camera);
+    settled = true;
+    renderFinal();
     return;
   }
 
-  // Анимируем только пока hero на экране
+  // Анимируем только пока hero на экране и пока полёт не закончен
   new IntersectionObserver(([entry]) => {
+    if (settled) return;
     if (entry.isIntersecting) {
       if (!clock.running) clock.start();
       renderer.setAnimationLoop(render);
@@ -550,5 +558,7 @@ function init(canvas) {
   }).observe(canvas);
 }
 
-const heroCanvas = document.querySelector('[data-hero-plane]');
-if (heroCanvas && supportsWebGL()) init(heroCanvas);
+// Запускается загрузчиком assets/hero-plane-loader.js
+export function start(canvas) {
+  return init(canvas);
+}

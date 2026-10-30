@@ -212,6 +212,43 @@ ol {
   height: 100%;
   pointer-events: none;
   animation: sky-in 1.6s 0.3s var(--ease) both;
+  /* параллакс от курсора (assets/hero-plane-loader.js) */
+  translate: calc(var(--px, 0) * -18px) calc(var(--py, 0) * -12px);
+  transition: translate 0.8s var(--ease);
+}
+/* после посадки самолёт покачивается — CSS, без перерисовки WebGL */
+.hero__visual.is-settled {
+  animation: plane-hover 7s ease-in-out infinite alternate;
+}
+@keyframes plane-hover {
+  to {
+    transform: translateY(-8px);
+  }
+}
+/* первый экран виден сразу (LCP); въезд — только сдвигом, без прозрачности */
+.hero__meta,
+.hero__title,
+.hero__lead,
+.hero__person,
+.hero__actions {
+  animation: hero-in 0.9s var(--ease) both;
+}
+.hero__title {
+  animation-delay: 0.05s;
+}
+.hero__lead {
+  animation-delay: 0.1s;
+}
+.hero__person {
+  animation-delay: 0.15s;
+}
+.hero__actions {
+  animation-delay: 0.2s;
+}
+@keyframes hero-in {
+  from {
+    transform: translateY(18px);
+  }
 }
 @keyframes sky-in {
   from {
@@ -616,19 +653,23 @@ ol {
   scroll-snap-align: start;
 }
 .reel--skeleton {
+  position: relative;
+  overflow: hidden;
   aspect-ratio: 9 / 16;
-  background: linear-gradient(
-      100deg,
-      var(--bg-2) 40%,
-      #fbfaf8 50%,
-      var(--bg-2) 60%
-    )
-    0 0 / 200% 100%;
+  background: var(--bg-2);
+}
+/* блик скелетона двигается transform — анимация на композиторе */
+.reel--skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, #fbfaf8 50%, transparent 70%);
+  transform: translateX(-100%);
   animation: shimmer 1.6s linear infinite;
 }
 @keyframes shimmer {
   to {
-    background-position: -200% 0;
+    transform: translateX(100%);
   }
 }
 .reel__link {
@@ -894,7 +935,7 @@ ol {
   gap: 10px;
   font-size: 15px;
 }
-.footer__cols h4 {
+.footer__cols h3 {
   font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
