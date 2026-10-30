@@ -113,7 +113,62 @@
     update();
   }
 
+  // Лента Elfsight Instagram Feed: виджет сам рисует карусель Reels и открывает
+  // видео во всплывающем окне на сайте. Наши скелетоны видны, пока он не отрисуется.
+  const ELFSIGHT_SRC = 'https://elfsightcdn.com/platform.js';
+  function initElfsight(root, id) {
+    const box = root.querySelector('[data-reels-elfsight]');
+    const track = root.querySelector('[data-reels-track]');
+    if (!box) return false;
+    // навигацию карусели даёт сам виджет — наши стрелки скрываются через CSS
+    root.dataset.provider = 'elfsight';
+    root.dataset.state = 'loading';
+    box.hidden = false;
+    const app = document.createElement('div');
+    app.className = `elfsight-app-${id}`;
+    app.setAttribute('data-elfsight-app-lazy', '');
+    box.append(app);
+
+    let timer = 0;
+    const ready = () => {
+      clearTimeout(timer);
+      root.dataset.state = 'elfsight';
+      if (track) track.innerHTML = '';
+    };
+    // виджет не отрисовался (блокировщик, неверный ID, лимит плана) — наше пустое состояние
+    const fail = () => {
+      mo.disconnect();
+      clearTimeout(timer);
+      box.hidden = true;
+      if (track) track.innerHTML = '';
+      root.dataset.state = 'empty';
+      const empty = root.querySelector('[data-reels-empty]');
+      if (empty) empty.hidden = false;
+    };
+    // виджет отрисовался — убираем скелетоны
+    const mo = new MutationObserver(() => {
+      if (app.offsetHeight > 80) {
+        mo.disconnect();
+        ready();
+      }
+    });
+    mo.observe(app, { childList: true, subtree: true });
+    timer = setTimeout(fail, 15000);
+
+    if (!document.querySelector(`script[src="${ELFSIGHT_SRC}"]`)) {
+      const s = document.createElement('script');
+      s.src = ELFSIGHT_SRC;
+      s.async = true;
+      s.onerror = fail;
+      document.head.append(s);
+    }
+    return true;
+  }
+
   async function init(root) {
+    const elfsightId = window.KC_CONFIG && window.KC_CONFIG.elfsightReelsId;
+    if (elfsightId && initElfsight(root, elfsightId)) return;
+
     const track = root.querySelector('[data-reels-track]');
     const empty = root.querySelector('[data-reels-empty]');
     const limit = Number(root.dataset.reelsLimit) || 12;

@@ -60,7 +60,22 @@ scripts/dev-server.js  локальный сервер для разработк
 
 ## Instagram Reels
 
-Используется официальный **Instagram API with Instagram Login** (`graph.instagram.com`). Старый Basic Display API Meta закрыла 4 декабря 2024 года.
+### Основной вариант: Elfsight Instagram Feed
+
+Если в `shared/config.js` указан `elfsightReelsId`, блок Reels показывает виджет Elfsight: горизонтальную карусель Reels из @ksusha_california с просмотром видео во всплывающем окне на сайте. Заголовок, текст и ссылка блока остаются, навигацию карусели даёт виджет. Скрипт `elfsightcdn.com/platform.js` подгружается, только когда блок приближается к экрану. Пока виджет грузится, видны скелетоны 9:16. Если он не отрисовался за 15 секунд, показывается пустое состояние.
+
+Настройка виджета (в кабинете Elfsight):
+1. На [elfsight.com](https://elfsight.com/) создайте виджет **Instagram Feed**.
+2. **Source** → **Account** → `ksusha_california`.
+3. **Type of Content to Show** → только **Reels**.
+4. **Layout** → **Slider** (карусель), горизонтальная прокрутка и свайп, видео 9:16. Шапку профиля, кнопку Follow и Load More отключить: ссылка на Instagram уже есть в блоке.
+5. **Click action** → **Popup**, чтобы видео открывалось на сайте.
+6. Цвета: фон прозрачный, акцент `#457368`, шрифт — наследовать от сайта.
+7. Опубликуйте виджет, скопируйте ID из кода установки (`elfsight-app-<ID>`) и вставьте в `shared/config.js` → `elfsightReelsId`.
+
+### Запасной вариант: Instagram API
+
+Если `elfsightReelsId` пуст, используется официальный **Instagram API with Instagram Login** (`graph.instagram.com`). Старый Basic Display API Meta закрыла 4 декабря 2024 года.
 
 1. Переведите аккаунт в профессиональный (Business или Creator).
 2. В [Meta for Developers](https://developers.facebook.com/) создайте приложение и добавьте продукт **Instagram → API setup with Instagram login**.

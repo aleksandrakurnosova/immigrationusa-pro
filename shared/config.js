@@ -10,6 +10,9 @@ window.KC_CONFIG = {
     whatsapp: '', // номер в международном формате, например '+1 555 000 0000'
     email: 'oksanakavun@immigrationusa.pro',
   },
+  // ID виджета Elfsight Instagram Feed (Reels) — из кода установки:
+  // <div class="elfsight-app-ЭТОТ-ID"></div>. Пусто = блок работает без Elfsight.
+  elfsightReelsId: '',
   // Официальный поиск зарегистрированных иммиграционных консультантов
   // California Secretary of State (Immigration Consultant Search)
   registrationUrl: 'https://specialfilings.sos.ca.gov/icbs',
