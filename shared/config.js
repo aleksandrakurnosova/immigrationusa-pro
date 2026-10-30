@@ -7,8 +7,7 @@ window.KC_CONFIG = {
   },
   contacts: {
     telegram: 'Ksusha_California', // имя пользователя без @
-    whatsapp: '', // номер в международном формате, например '+1 555 000 0000'
-    email: 'oksanakavun@immigrationusa.pro',
+    email: 'support@immigrationusa.pro',
   },
   // ID виджета Elfsight Instagram Feed (Reels) — из кода установки:
   // <div class="elfsight-app-ЭТОТ-ID"></div>. Пусто = блок работает без Elfsight.

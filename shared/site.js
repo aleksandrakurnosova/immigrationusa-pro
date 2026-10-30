@@ -3,12 +3,10 @@
   const cfg = window.KC_CONFIG || { instagram: {}, contacts: {} };
   const ig = (cfg.instagram && cfg.instagram.username) || '';
   const tg = (cfg.contacts.telegram || '').replace(/^@/, '');
-  const wa = cfg.contacts.whatsapp || '';
   const email = cfg.contacts.email || '';
 
   const links = {
     telegram: tg ? `https://t.me/${tg}` : '',
-    whatsapp: wa ? `https://wa.me/${wa.replace(/\D/g, '')}` : '',
     email: email ? `mailto:${email}` : '',
     instagram: ig ? `https://www.instagram.com/${ig}/` : '',
     registration: cfg.registrationUrl || '',
@@ -16,7 +14,6 @@
   const labels = {
     telegram: tg ? `@${tg}` : '',
     instagram: ig ? `@${ig}` : '',
-    whatsapp: wa,
     email,
   };
 
