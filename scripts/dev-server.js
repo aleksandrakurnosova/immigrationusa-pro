@@ -40,7 +40,7 @@ function resolveFile(pathname) {
   return null;
 }
 
-createServer(async (req, res) => {
+const server = createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
 
   if (url.pathname === '/api/reels') {
@@ -75,7 +75,24 @@ createServer(async (req, res) => {
   }
   res.writeHead(200, { 'Content-Type': TYPES[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
   createReadStream(file).pipe(res);
-}).listen(PORT, () => {
-  console.log(`Ksusha California → http://localhost:${PORT}`);
+});
+
+server.once('listening', () => {
+  console.log(`Ksusha California → http://localhost:${server.address().port}`);
   console.log(process.env.IG_ACCESS_TOKEN ? 'Instagram: токен найден' : 'Instagram: токен не задан — Reels покажут пустое состояние');
 });
+
+// Если порт занят (например, сервер уже запущен в другом окне), берём следующий свободный
+function listen(port, attemptsLeft = 10) {
+  server.once('error', (err) => {
+    if (err.code === 'EADDRINUSE' && attemptsLeft > 0) {
+      console.warn(`Порт ${port} занят — пробую ${port + 1}`);
+      listen(port + 1, attemptsLeft - 1);
+    } else {
+      console.error(err.message);
+      process.exit(1);
+    }
+  });
+  server.listen(port);
+}
+listen(PORT);
