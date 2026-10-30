@@ -3,5 +3,11 @@
   "framework": null,
   "buildCommand": null,
   "outputDirectory": null,
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/concept-1", "destination": "/", "permanent": false },
+    { "source": "/concept-2", "destination": "/", "permanent": false },
+    { "source": "/concept-3", "destination": "/", "permanent": false },
+    { "source": "/concept-4", "destination": "/", "permanent": false }
+  ]
 }

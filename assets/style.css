@@ -1,7 +1,7 @@
-/* Concept 4 — Liquid Glass
-   Основа — концепция 1 (типографика, палитра, структура), переведённая
-   на визуальный язык Liquid Glass из iOS 26: стеклянная навигация с линзой,
-   стеклянные кнопки, карточки, форма и «живой» фон, который стекло преломляет. */
+/* Ksusha California — Liquid Glass
+   Noto Serif Display × Inter Tight, палитра по мотивам Ellis, визуальный язык
+   Liquid Glass из iOS 26: стеклянная навигация с линзой, стеклянные кнопки,
+   карточки, форма и «живой» фон, который стекло преломляет. */
 :root {
   --white: #ffffff;
   --cool: #f7fdfd;
@@ -191,60 +191,10 @@ ol {
   font-style: italic;
   font-weight: 400;
 }
-/* ─── Хлебные крошки ─── */
-.crumbs {
-  position: relative;
-  padding-top: 22px;
-}
-.crumbs ol {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 14px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.crumbs li {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 14px;
-}
-.crumbs li + li::before {
-  content: "";
-  width: 28px;
-  height: 1px;
-  background: var(--ink);
-  align-self: center;
-}
-.crumbs a {
-  color: var(--muted);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-.crumbs a:hover {
-  color: var(--ink);
-}
-.crumbs [aria-current] {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 16px;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--accent);
-}
-.crumbs__n {
-  font-family: var(--sans);
-  font-style: normal;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  color: var(--muted);
-  margin-right: 4px;
-}
 /* ─── Hero ─── */
 .hero {
-  padding-top: 20px;
+  /* место под плавающую стеклянную навигацию */
+  padding-top: 120px;
   padding-bottom: var(--section-y);
   position: relative;
   overflow-x: clip;
@@ -253,7 +203,7 @@ ol {
   position: relative;
   z-index: 1;
 }
-/* Стеклянный самолёт и инверсионный след (concept-1/hero-plane.js) */
+/* Стеклянный самолёт и инверсионный след (assets/hero-plane.js) */
 .hero__visual {
   position: absolute;
   z-index: 0;
@@ -1410,14 +1360,6 @@ body {
 }
 
 /* ─── Элементы страницы ─── */
-.crumbs {
-  padding-top: 104px;
-}
-.crumbs ol {
-  display: inline-flex;
-  padding: 11px 20px;
-  border-radius: 999px;
-}
 
 .btn {
   transition:
@@ -1655,13 +1597,6 @@ body {
   body {
     padding-bottom: 100px;
   }
-  .crumbs {
-    padding-top: 86px;
-  }
-  .crumbs ol {
-    padding: 10px 16px;
-    border-radius: 22px;
-  }
   .dir::before {
     inset: 4px -10px;
   }
@@ -1812,5 +1747,11 @@ body {
 @media (max-width: 760px) {
   :root {
     --section-y: 48px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding-top: 88px;
   }
 }
