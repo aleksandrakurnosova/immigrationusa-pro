@@ -1,4 +1,3 @@
-// Общее поведение: контакты из конфига, мобильное меню, появление при скролле.
 (function () {
   const cfg = window.KC_CONFIG || { instagram: {}, contacts: {} };
   const ig = (cfg.instagram && cfg.instagram.username) || '';
@@ -42,7 +41,6 @@
     el.textContent = new Date().getFullYear();
   });
 
-  // Мобильное меню
   const toggle = document.querySelector('[data-nav-toggle]');
   const menu = document.querySelector('[data-nav-menu]');
   if (toggle && menu) {
@@ -55,17 +53,14 @@
     document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
   }
 
-  // Шапка после прокрутки
   const header = document.querySelector('[data-header]');
   if (header) {
     const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
-    // первое чтение scrollY — в следующем кадре, чтобы не форсировать компоновку
-    // сразу после правок DOM выше
+
     requestAnimationFrame(onScroll);
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  // Появление элементов
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const items = document.querySelectorAll('[data-reveal]');
   if (reduce || !('IntersectionObserver' in window)) {

@@ -13,9 +13,6 @@
     <meta name="theme-color" content="#F7FDFD" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Шрифты подключаются сразу после первой отрисовки: текст виден мгновенно
-       системным шрифтом и мягко сменяется фирменным (display=swap), а загрузка
-       ~230 КБ шрифтов не задерживает первую отрисовку на медленной сети. -->
     <script>
       (function () {
         var done = false;
@@ -28,7 +25,7 @@
             "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300;1,400&display=swap";
           document.head.appendChild(l);
         }
-        // после настоящей первой отрисовки (или через секунду в старых браузерах)
+
         setTimeout(load, 1000);
         try {
           new PerformanceObserver(function (list) {
@@ -60,12 +57,10 @@
   <body>
     <a class="skip" href="#main">К содержанию</a>
 
-    <!-- Живой фон: стеклу нужно, что преломлять -->
     <div class="lg-backdrop" aria-hidden="true">
       <i></i><i></i><i></i><i></i>
     </div>
 
-    <!-- Преломление для стекла (Chromium): лёгкая «жидкая» деформация фона -->
     <svg
       class="lg-defs"
       width="0"
@@ -193,7 +188,6 @@
     ></a>
 
     <main id="main">
-      <!-- 01. ГЛАВНЫЙ ЭКРАН -->
       <section class="hero wrap" id="top">
         <canvas
           class="hero__visual"
@@ -235,7 +229,6 @@
         </div>
       </section>
 
-      <!-- 02. НАПРАВЛЕНИЯ -->
       <section class="directions wrap" id="directions">
         <div class="section-head">
           <span class="label">Направления</span>
@@ -289,18 +282,11 @@
         </div>
       </section>
 
-      <!-- 03. ОБО МНЕ -->
       <section class="about" id="about">
         <div class="wrap about__grid">
           <span class="label about__label">Давайте знакомиться</span>
           <figure class="portrait" data-reveal>
             <img class="portrait__frame lg" src="/assets/oksana.png" />
-            <!-- <svg class="portrait__mark" viewBox="0 0 120 60" aria-hidden="true">
-              <g fill="none" stroke="currentColor" stroke-width="1">
-                <path d="M20 58 A40 40 0 0 1 100 58"/>
-                <path d="M60 18 V2 M44 22 L36 8 M76 22 L84 8 M33 32 L20 22 M87 32 L100 22 M27 46 L10 42 M93 46 L110 42"/>
-              </g>
-            </svg> -->
 
             <figcaption>Оксана Кавун, Ksusha California</figcaption>
           </figure>
@@ -333,7 +319,6 @@
         </div>
       </section>
 
-      <!-- 04. ПОДХОД -->
       <section class="approach" id="approach">
         <div class="wrap">
           <div class="approach__head">
@@ -422,7 +407,6 @@
         </div>
       </section>
 
-      <!-- 05. INSTAGRAM REELS -->
       <section
         class="reels"
         id="reels"
@@ -470,7 +454,6 @@
           <li class="reel reel--skeleton" aria-hidden="true"></li>
           <li class="reel reel--skeleton" aria-hidden="true"></li>
         </ul>
-        <!-- Лента Instagram Feed от Elfsight (ID виджета — в shared/config.js) -->
         <div class="reels__elfsight wrap" data-reels-elfsight hidden></div>
         <div class="reels__empty wrap" data-reels-empty hidden>
           <div class="reels__ghosts" aria-hidden="true">
@@ -485,7 +468,6 @@
         </div>
       </section>
 
-      <!-- 06. КОНТАКТЫ -->
       <section class="contact wrap" id="contact">
         <span class="label">На связи</span>
         <h2 class="contact__title" data-reveal>
@@ -596,7 +578,6 @@
       </section>
     </main>
 
-    <!-- 07. ФУТЕР -->
     <footer class="footer">
       <div class="wrap">
         <div class="footer__top">

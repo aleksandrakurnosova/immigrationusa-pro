@@ -1,14 +1,7 @@
-// Загрузчик стеклянного самолёта в hero.
-// three.js и сцена подгружаются только после загрузки страницы, когда браузер
-// простаивает, — первая отрисовка и LCP от них не зависят. Параллакс от курсора
-// делается CSS-трансформацией холста (композитор, без перерисовки WebGL).
 (function () {
   const canvas = document.querySelector('[data-hero-plane]');
   if (!canvas) return;
 
-  // Стеклянный шейдер рассчитан на видеокарту. При программном рендеринге
-  // (нет GPU или он в блок-листе) один кадр считается сотни миллисекунд и
-  // подвешивает страницу — в этом случае сцену не запускаем.
   function hasGpu() {
     try {
       const probe = document.createElement('canvas');
@@ -36,15 +29,13 @@
       .catch(() => canvas.remove());
   }
 
-  // Запуск: после загрузки страницы и после того, как браузер отрисовал главный
-  // контент (LCP), в свободное время — тяжёлая сцена не конкурирует с первым экраном.
   const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 300));
   const loaded = new Promise((resolve) => {
     if (document.readyState === 'complete') resolve();
     else window.addEventListener('load', resolve, { once: true });
   });
   const painted = new Promise((resolve) => {
-    setTimeout(resolve, 3000); // браузеры без LCP в PerformanceObserver
+    setTimeout(resolve, 3000);
     try {
       new PerformanceObserver((list, observer) => {
         if (list.getEntries().length) {
@@ -58,7 +49,6 @@
   });
   Promise.all([loaded, painted]).then(() => idle(start, { timeout: 2500 }));
 
-  // Параллакс от курсора: только мышь, не чаще одного раза за кадр
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   let pending = null;

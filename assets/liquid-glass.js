@@ -1,14 +1,10 @@
-// Liquid Glass: блик за курсором, «перетекающая» линза в навигации,
-// подсветка активной секции и преломление фона там, где браузер это умеет.
 (function () {
   const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // backdrop-filter с SVG-фильтром поддерживают браузеры на Chromium
   const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
   if (brands.some((b) => /Chromium/.test(b.brand))) root.classList.add('lg-refract');
 
-  // ─── Блик, который следует за курсором (не чаще одного раза за кадр) ───
   if (!reduce && window.matchMedia('(hover: hover)').matches) {
     let current = null;
     let pending = null;
@@ -34,7 +30,6 @@
     );
   }
 
-  // ─── Линза в навигации ───
   const groups = [...document.querySelectorAll('[data-lg-tabs]')].map((nav) => ({
     nav,
     lens: nav.querySelector('.lg-lens'),
@@ -57,7 +52,7 @@
     lens.style.width = `${link.offsetWidth}px`;
     lens.style.height = `${link.offsetHeight}px`;
     lens.style.transform = `translate(${x}px, ${link.offsetTop}px)`;
-    // «жидкое» растяжение на время перехода
+
     if (!reduce && Math.abs(x - prev) > 4) {
       lens.classList.remove('is-moving');
       void lens.offsetWidth;

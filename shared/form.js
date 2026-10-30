@@ -1,5 +1,3 @@
-// Форма заявки: отправка на /api/lead и состояния без перезагрузки.
-// <form data-lead-form> … <p data-lead-status></p> </form>
 (function () {
   const MESSAGES = {
     sending: 'Отправляю…',
@@ -15,7 +13,6 @@
     const button = form.querySelector('[type="submit"]');
     const contact = form.querySelector('[name="contact"]');
 
-    // «Телефон или Email»: принимаем любой из двух форматов
     if (contact) {
       contact.addEventListener('input', () => {
         const v = contact.value.trim();

@@ -1,13 +1,3 @@
-// Галерея Reels: загружает публикации с /api/reels и рендерит их в [data-reels].
-// Разметка карточек общая, внешний вид задаёт CSS каждой концепции.
-//
-// <section data-reels data-reels-limit="10" data-reels-preview>
-//   <ul data-reels-track></ul>
-//   <div data-reels-empty hidden>…</div>
-//   <button data-reels-prev> / <button data-reels-next>
-//   <span data-reels-progress></span>   (необязательно)
-//   <span data-reels-count></span>      (необязательно)
-// </section>
 (function () {
   const dateFmt = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' });
 
@@ -60,7 +50,6 @@
     return li;
   }
 
-  // Беззвучное превью при наведении (только мышь, только если видео доступно)
   function attachPreview(track) {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -113,20 +102,17 @@
     update();
   }
 
-  // Лента Elfsight Instagram Feed: виджет сам рисует карусель Reels и открывает
-  // видео во всплывающем окне на сайте. Наши скелетоны видны, пока он не отрисуется.
   const ELFSIGHT_SRC = 'https://elfsightcdn.com/platform.js';
   function initElfsight(root, id) {
     const box = root.querySelector('[data-reels-elfsight]');
     const track = root.querySelector('[data-reels-track]');
     if (!box) return false;
-    // навигацию карусели даёт сам виджет — наши стрелки скрываются через CSS
+
     root.dataset.provider = 'elfsight';
     root.dataset.state = 'loading';
     box.hidden = false;
     const app = document.createElement('div');
-    // без data-elfsight-app-lazy: блок и так загружается лениво (см. IntersectionObserver ниже),
-    // а контейнер до отрисовки нулевой высоты и стоит под скелетонами вне экрана
+
     app.className = `elfsight-app-${id}`;
     box.append(app);
 
@@ -136,7 +122,7 @@
       root.dataset.state = 'elfsight';
       if (track) track.innerHTML = '';
     };
-    // виджет не отрисовался (блокировщик, неверный ID, лимит плана) — наше пустое состояние
+
     const fail = () => {
       mo.disconnect();
       clearTimeout(timer);
@@ -146,7 +132,7 @@
       const empty = root.querySelector('[data-reels-empty]');
       if (empty) empty.hidden = false;
     };
-    // виджет отрисовался — убираем скелетоны
+
     const mo = new MutationObserver(() => {
       if (app.offsetHeight > 80) {
         mo.disconnect();
@@ -180,7 +166,7 @@
       const res = await fetch(`/api/reels?limit=${limit}`, { headers: { Accept: 'application/json' } });
       if (res.ok) data = await res.json();
     } catch (_) {
-      /* статический хостинг без API — покажем пустое состояние */
+
     }
 
     root.querySelectorAll('[data-reels-count]').forEach((el) => {
@@ -203,7 +189,6 @@
     wireControls(root, track);
   }
 
-  // Загружаем, только когда секция приближается к экрану
   const roots = document.querySelectorAll('[data-reels]');
   if (!('IntersectionObserver' in window)) {
     roots.forEach(init);

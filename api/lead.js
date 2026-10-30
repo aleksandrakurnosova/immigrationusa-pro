@@ -1,4 +1,3 @@
-// Serverless-функция для Vercel: POST /api/lead
 import { handleLead } from '../lib/lead.js';
 
 export default async function handler(req, res) {

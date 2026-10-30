@@ -1,4 +1,3 @@
-// Serverless-функция для Vercel: GET /api/reels?limit=12
 import { handleReelsRequest } from '../lib/instagram.js';
 
 export default async function handler(req, res) {

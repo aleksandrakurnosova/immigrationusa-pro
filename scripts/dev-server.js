@@ -1,5 +1,3 @@
-// Локальный сервер без зависимостей: статика + /api/reels.
-// Запуск: npm run dev → http://localhost:3000 (на Vercel не используется)
 import { createServer } from 'node:http';
 import { existsSync, statSync, createReadStream } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
@@ -82,7 +80,6 @@ server.once('listening', () => {
   console.log(process.env.IG_ACCESS_TOKEN ? 'Instagram: токен найден' : 'Instagram: токен не задан — Reels покажут пустое состояние');
 });
 
-// Если порт занят (например, сервер уже запущен в другом окне), берём следующий свободный
 function listen(port, attemptsLeft = 10) {
   server.once('error', (err) => {
     if (err.code === 'EADDRINUSE' && attemptsLeft > 0) {
