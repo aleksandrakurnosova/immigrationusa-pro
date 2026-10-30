@@ -125,8 +125,9 @@
     root.dataset.state = 'loading';
     box.hidden = false;
     const app = document.createElement('div');
+    // без data-elfsight-app-lazy: блок и так загружается лениво (см. IntersectionObserver ниже),
+    // а контейнер до отрисовки нулевой высоты и стоит под скелетонами вне экрана
     app.className = `elfsight-app-${id}`;
-    app.setAttribute('data-elfsight-app-lazy', '');
     box.append(app);
 
     let timer = 0;

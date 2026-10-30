@@ -12,7 +12,7 @@ window.KC_CONFIG = {
   },
   // ID виджета Elfsight Instagram Feed (Reels) — из кода установки:
   // <div class="elfsight-app-ЭТОТ-ID"></div>. Пусто = блок работает без Elfsight.
-  elfsightReelsId: '',
+  elfsightReelsId: 'b6de5d91-133b-419b-8663-af85f95cb329',
   // Официальный поиск зарегистрированных иммиграционных консультантов
   // California Secretary of State (Immigration Consultant Search)
   registrationUrl: 'https://specialfilings.sos.ca.gov/icbs',
