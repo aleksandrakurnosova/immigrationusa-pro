@@ -1,13 +1,16 @@
-// Единые контакты для всех трёх концепций.
-// Заполните реальными значениями — ссылки на страницах обновятся автоматически.
-// Пустое значение = кнопка ведёт к секции контактов.
+// Единые контакты для всех концепций.
+// Ссылки и подписи на страницах подставляются из этого файла автоматически.
+// Пустое значение = ссылка ведёт к секции контактов.
 window.KC_CONFIG = {
   instagram: {
-    username: '', // например: 'ksusha.california' (без @)
+    username: 'ksusha_california', // без @
   },
   contacts: {
-    telegram: '', // https://t.me/username
-    whatsapp: '', // https://wa.me/1XXXXXXXXXX
-    email: '', // name@example.com
+    telegram: 'Ksusha_California', // имя пользователя без @
+    whatsapp: '', // номер в международном формате, например '+1 555 000 0000'
+    email: 'oksanakavun@immigrationusa.pro',
   },
+  // Официальный поиск зарегистрированных иммиграционных консультантов
+  // California Secretary of State (Immigration Consultant Search)
+  registrationUrl: 'https://specialfilings.sos.ca.gov/icbs',
 };

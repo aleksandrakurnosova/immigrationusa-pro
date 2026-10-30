@@ -2,12 +2,22 @@
 (function () {
   const cfg = window.KC_CONFIG || { instagram: {}, contacts: {} };
   const ig = (cfg.instagram && cfg.instagram.username) || '';
+  const tg = (cfg.contacts.telegram || '').replace(/^@/, '');
+  const wa = cfg.contacts.whatsapp || '';
+  const email = cfg.contacts.email || '';
 
   const links = {
-    telegram: cfg.contacts.telegram,
-    whatsapp: cfg.contacts.whatsapp,
-    email: cfg.contacts.email ? `mailto:${cfg.contacts.email}` : '',
+    telegram: tg ? `https://t.me/${tg}` : '',
+    whatsapp: wa ? `https://wa.me/${wa.replace(/\D/g, '')}` : '',
+    email: email ? `mailto:${email}` : '',
     instagram: ig ? `https://www.instagram.com/${ig}/` : '',
+    registration: cfg.registrationUrl || '',
+  };
+  const labels = {
+    telegram: tg ? `@${tg}` : '',
+    instagram: ig ? `@${ig}` : '',
+    whatsapp: wa,
+    email,
   };
 
   document.querySelectorAll('[data-contact]').forEach((el) => {
@@ -18,6 +28,8 @@
         el.target = '_blank';
         el.rel = 'noopener';
       }
+    } else if (el.dataset.contact === 'registration') {
+      el.hidden = true;
     } else {
       el.href = '#contact';
       el.dataset.pending = '';
@@ -25,9 +37,8 @@
   });
 
   document.querySelectorAll('[data-contact-label]').forEach((el) => {
-    const key = el.dataset.contactLabel;
-    const value = key === 'instagram' ? (ig ? `@${ig}` : '') : cfg.contacts[key];
-    if (value) el.textContent = value.replace(/^https?:\/\//, '');
+    const value = labels[el.dataset.contactLabel];
+    if (value) el.textContent = value;
   });
 
   document.querySelectorAll('[data-year]').forEach((el) => {

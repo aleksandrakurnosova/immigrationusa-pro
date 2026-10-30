@@ -324,20 +324,6 @@ button {
   gap: 28px;
   margin-top: 40px;
 }
-.hero__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 56px;
-}
-.hero__tags span {
-  font-size: 13px;
-  font-weight: 500;
-  padding: 6px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--ink-2);
-}
 
 .hero__art {
   position: relative;
@@ -487,13 +473,6 @@ button {
   color: var(--olive);
   margin-bottom: 20px;
 }
-.step h3 {
-  font-family: var(--serif);
-  font-size: 32px;
-  font-weight: 500;
-  line-height: 1.1;
-  margin-bottom: 10px;
-}
 .step p {
   color: var(--ink-2);
   font-size: 15.5px;
@@ -568,13 +547,6 @@ button {
   font-size: 30px;
   font-weight: 500;
   line-height: 1;
-}
-.tab__kind {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-2);
 }
 .tab[aria-selected="true"] {
   padding-left: 24px;
@@ -686,36 +658,8 @@ button {
 .about .h2 em {
   color: var(--sand-2);
 }
-.about__text > p:not(.eyebrow):not(.signature) {
+.about__text > p:not(.eyebrow) {
   color: rgba(247, 242, 232, 0.78);
-}
-.values {
-  margin-top: 12px;
-  display: grid;
-  gap: 0;
-  border-top: 1px solid rgba(247, 242, 232, 0.18);
-}
-.values li {
-  padding: 14px 0;
-  border-bottom: 1px solid rgba(247, 242, 232, 0.18);
-  display: flex;
-  gap: 14px;
-  align-items: center;
-}
-.values li::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--terra);
-  flex: none;
-}
-.signature {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 34px;
-  color: var(--sand-2);
-  margin-top: 8px;
 }
 
 /* ─── Reels ─── */
@@ -1012,21 +956,16 @@ button {
   white-space: nowrap;
 }
 
-/* ─── Заявка ─── */
-.request { padding: 0 var(--gutter) clamp(80px, 10vw, 140px); scroll-margin-top: 88px; }
-.request__card {
-  max-width: var(--max); margin: 0 auto; position: relative; overflow: hidden;
-  background: var(--olive-dark); color: var(--ivory); border-radius: var(--radius);
-  padding: clamp(36px, 6vw, 88px);
-  display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 6vw, 88px); align-items: start;
+/* ─── Форма: оливковая панель внутри карточки «На связи» ─── */
+.contact__form {
+  position: relative; z-index: 1; overflow: hidden;
+  background: var(--olive-dark); color: var(--ivory); border-radius: 24px;
+  padding: clamp(24px, 3vw, 40px);
 }
-.request__card::before {
-  content: ""; position: absolute; left: -90px; bottom: -160px; width: 320px; height: 420px;
+.contact__form::before {
+  content: ""; position: absolute; right: -90px; bottom: -170px; width: 280px; height: 380px;
   border: 1px solid rgba(247, 242, 232, 0.14); border-radius: 999px 999px 0 0;
 }
-.request__intro { position: relative; display: flex; flex-direction: column; gap: 22px; }
-.request .h2 em { color: var(--sand-2); }
-.request__note { color: rgba(247, 242, 232, 0.75); max-width: 28em; }
 .lead { position: relative; display: grid; gap: 16px; }
 .lead__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .lead__field { display: flex; flex-direction: column; gap: 8px; }
@@ -1052,11 +991,9 @@ button {
 .lead[data-state="success"] .lead__status { color: var(--sand-2); }
 .lead[data-state="error"] .lead__status, .lead[data-state="invalid"] .lead__status { color: #f0b799; }
 .lead__legal { font-size: 13px; color: rgba(247, 242, 232, 0.55); }
-@media (max-width: 1080px) { .request__card { grid-template-columns: 1fr; } }
 @media (max-width: 860px) { .lead__row { grid-template-columns: 1fr; } }
 @media (max-width: 480px) {
-  .request { padding-inline: 12px; }
-  .request__card { padding: 32px 20px; border-radius: 22px; }
+  .contact__form { padding: 24px 18px; border-radius: 20px; }
   .lead__submit { width: 100%; }
 }
 
@@ -1306,9 +1243,6 @@ button {
   .tab__code {
     font-size: 22px;
   }
-  .tab__kind {
-    display: none;
-  }
   .tab[aria-selected="true"] {
     background: var(--olive-dark);
     border-color: var(--olive-dark);
@@ -1374,3 +1308,80 @@ button {
 /* поля формы растягиваются по колонке и не распирают сетку */
 .lead__field { min-width: 0; }
 .lead input, .lead textarea { width: 100%; min-width: 0; }
+
+/* ─── Новый текст сайта ─── */
+.hero__lead p + p,
+.footer__legal p + p {
+  margin-top: 12px;
+}
+.hero__person {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 28px;
+  padding-left: 16px;
+  border-left: 2px solid var(--terra);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.hero__person b {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.directions__cta {
+  display: flex;
+}
+.step p {
+  font-size: 16.5px;
+}
+.approach__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: clamp(48px, 6vw, 72px);
+}
+.approach__motto {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+.approach__motto em {
+  font-style: italic;
+  color: var(--terra);
+}
+.contact__card {
+  align-items: start;
+}
+.contact__side {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.contact__text .muted + .muted {
+  margin-top: -10px;
+}
+.cbtn[data-contact="email"] {
+  grid-column: 1 / -1;
+}
+.footer__legal b {
+  color: var(--olive-dark);
+}
+.footer__verify {
+  display: inline-block;
+  margin-top: 14px;
+  font-weight: 600;
+  color: #94573a;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+@media (min-width: 861px) and (max-width: 1180px) {
+  .nav__home {
+    display: none;
+  }
+}

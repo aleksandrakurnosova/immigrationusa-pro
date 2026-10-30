@@ -3,14 +3,25 @@
 (function () {
   const MESSAGES = {
     sending: 'Отправляю…',
-    success: 'Спасибо! Заявка отправлена, я свяжусь с вами.',
-    invalid: 'Проверьте имя и номер телефона.',
-    error: 'Не получилось отправить заявку. Пожалуйста, напишите мне в мессенджер — контакты выше.',
+    success: 'Спасибо! Ваше сообщение отправлено. Я свяжусь с вами.',
+    invalid: 'Проверьте имя и телефон или email.',
+    error: 'Не получилось отправить сообщение. Пожалуйста, напишите мне в мессенджер.',
   };
+  const PHONE = /^[0-9+()\-\s]{7,20}$/;
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   document.querySelectorAll('[data-lead-form]').forEach((form) => {
     const status = form.querySelector('[data-lead-status]');
     const button = form.querySelector('[type="submit"]');
+    const contact = form.querySelector('[name="contact"]');
+
+    // «Телефон или Email»: принимаем любой из двух форматов
+    if (contact) {
+      contact.addEventListener('input', () => {
+        const v = contact.value.trim();
+        contact.setCustomValidity(!v || PHONE.test(v) || EMAIL.test(v) ? '' : 'Укажите телефон или email');
+      });
+    }
 
     const set = (state) => {
       form.dataset.state = state;

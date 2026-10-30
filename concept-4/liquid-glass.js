@@ -75,8 +75,7 @@
     group.lens && group.lens.addEventListener('animationend', () => group.lens.classList.remove('is-moving'));
   });
 
-  // ─── Активная секция ───
-  const ids = ['approach', 'directions', 'about', 'reels'];
+  const ids = ['top', 'directions', 'about', 'approach', 'reels', 'contact'];
   const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
   const visible = new Map();
   if ('IntersectionObserver' in window) {
