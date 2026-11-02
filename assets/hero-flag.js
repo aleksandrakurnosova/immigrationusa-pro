@@ -17,6 +17,7 @@
     lo: 'rgba(19, 52, 45, 0.1)',
     fade: [0.8, 0.5, 0],
     fadeSmall: [1, 0.65, 0.05],
+    fadeCover: [0.85, 0.45, 0],
   };
   const TAU = Math.PI * 2;
   const K1 = TAU * 1.1;
@@ -31,6 +32,7 @@
   let frameMs = 0;
   let geo = null;
   let fade = null;
+  let flip = false;
   let xs, zs, lit, top, hgt;
   let raf = 0;
   let visible = true;
@@ -40,7 +42,7 @@
   function star(c, x, y, r) {
     c.beginPath();
     for (let i = 0; i < 10; i++) {
-      const a = (Math.PI / 5) * i - Math.PI / 2;
+      const a = (Math.PI / 5) * i - (flip ? Math.PI : Math.PI / 2);
       const rr = i % 2 ? r * 0.42 : r;
       c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
     }
@@ -95,13 +97,14 @@
     const r = canvas.getBoundingClientRect();
     if (!r.width) return false;
     const small = r.width < 700;
+    flip = r.height > r.width;
     dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
     slices = small ? 28 : 48;
     frameMs = small ? 32 : 0;
-    w = r.width;
-    h = r.height;
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
+    w = flip ? r.height : r.width;
+    h = flip ? r.width : r.height;
+    canvas.width = Math.round(r.width * dpr);
+    canvas.height = Math.round(r.height * dpr);
 
     xs = new Float32Array(slices + 1);
     zs = new Float32Array(slices + 1);
@@ -109,16 +112,23 @@
     top = new Float32Array(slices + 1);
     hgt = new Float32Array(slices + 1);
 
-    const fw = w * 0.95;
-    const fh = fw * 0.47;
-    geo = { x0: w * 0.04, y0: h * 0.12, fw, fh, amp: fh * 0.16 };
+    if (flip) {
+      const fh = h * 1.2;
+      const fw = fh / 0.47;
+      geo = { x0: 0, y0: (h - fh) / 2 - fh * 0.03, fw, fh, amp: fh * 0.1 };
+    } else {
+      const fw = w * 0.95;
+      const fh = fw * 0.47;
+      geo = { x0: w * 0.04, y0: h * 0.12, fw, fh, amp: fh * 0.16 };
+    }
+    const { fw, fh } = geo;
     paintFlat(fw, fh);
 
-    const f = small ? GLASS.fadeSmall : GLASS.fade;
+    const f = flip ? GLASS.fadeCover : small ? GLASS.fadeSmall : GLASS.fade;
     fade = ctx.createLinearGradient(geo.x0, 0, geo.x0 + fw, 0);
     fade.addColorStop(0, `rgba(0, 0, 0, ${f[0]})`);
-    fade.addColorStop(0.5, `rgba(0, 0, 0, ${f[1]})`);
-    fade.addColorStop(1, `rgba(0, 0, 0, ${f[2]})`);
+    fade.addColorStop(flip ? 0.4 : 0.5, `rgba(0, 0, 0, ${f[1]})`);
+    fade.addColorStop(flip ? 0.8 : 1, `rgba(0, 0, 0, ${f[2]})`);
     return true;
   }
 
@@ -144,6 +154,11 @@
     }
   }
 
+  function tf(a, b, c, d, e, f) {
+    if (flip) ctx.setTransform(b, a, d, c, f, e);
+    else ctx.setTransform(a, b, c, d, e, f);
+  }
+
   function outline() {
     ctx.beginPath();
     for (let c = 0; c <= slices; c++) ctx.lineTo(xs[c], top[c]);
@@ -161,7 +176,7 @@
 
     for (let c = 0; c < slices; c++) {
       const dx = xs[c + 1] - xs[c];
-      ctx.setTransform(
+      tf(
         dpr * dx,
         dpr * (top[c + 1] - top[c]),
         0,
@@ -171,7 +186,7 @@
       );
       ctx.drawImage(flat, c * sw, 0, sw, flat.height, 0, 0, 1 + 0.6 / dx, 1);
     }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    tf(dpr, 0, 0, dpr, 0, 0);
 
     const span = xs[slices] - xs[0];
     const g = ctx.createLinearGradient(xs[0], 0, xs[slices], 0);
