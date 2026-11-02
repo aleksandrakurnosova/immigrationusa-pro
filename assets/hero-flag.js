@@ -15,8 +15,8 @@
     glow: 'rgba(255, 255, 255, 0.9)',
     hi: 'rgba(255, 255, 255, 0.9)',
     lo: 'rgba(19, 52, 45, 0.1)',
-    fade: [0.8, 0.5, 0],
-    fadeSmall: [1, 0.65, 0.05],
+    fade: [1, 0.5, 0],
+    fadeSmall: [1, 0.75, 0.05],
     fadeCover: [0.85, 0.45, 0],
   };
   const TAU = Math.PI * 2;

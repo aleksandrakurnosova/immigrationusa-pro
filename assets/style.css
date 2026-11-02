@@ -105,9 +105,6 @@ ol {
   font-weight: 400;
   color: var(--ink);
 }
-.label--muted {
-  color: var(--muted);
-}
 .h2 {
   font-family: var(--wix);
   font-weight: 400;
@@ -248,7 +245,6 @@ ol {
 }
 .hero__meta,
 .hero__title {
-  /* margin-left: 33.333%; */
   margin-left: 41.333%;
 }
 @media (max-width: 760px) {
@@ -275,17 +271,14 @@ ol {
   margin-bottom: clamp(36px, 6vh, 72px);
 }
 .hero__title {
-  font-family: var(--wix);
+  font-family: "Tenor Sans", var(--sans);
   font-weight: 400;
   font-size: clamp(44px, 6.2vw, 104px);
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.05em;
 }
 .hero__title .line {
   display: block;
-}
-.hero__title .line--indent {
-  padding-left: 16.6%;
 }
 .hero__bottom {
   margin-top: clamp(40px, 7vh, 88px);
@@ -579,18 +572,6 @@ ol {
 
 .WidgetBackground__Content-sc-6ca35f7a-2 a{
   display:none !important;
-}
-.portrait__mark {
-  width: 40%;
-  color: var(--accent);
-  opacity: 0.7;
-}
-.portrait__note {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
 }
 .portrait figcaption {
   margin-top: 14px;
@@ -1050,13 +1031,9 @@ ol {
     gap: 4px;
   }
   .hero__title {
-    font-weight: 450;
     font-size: clamp(28px, 8.6vw, 52px);
     line-height: 1.04;
-    letter-spacing: -0.015em;
-  }
-  .hero__title .line--indent {
-    padding-left: 0;
+    letter-spacing: -0.035em;
   }
   .hero__bottom {
     display: flex;
@@ -1383,7 +1360,7 @@ body {
   );
 }
 
-.lg-refract :is(.lg-nav, .lg-tabbar, .lg-fab, .btn.lg, .lg-pill) {
+.lg-refract :is(.lg-nav, .lg-tabbar, .lg-fab, .btn.lg) {
   backdrop-filter: url(#lg-refract) blur(var(--lg-blur)) saturate(var(--lg-sat))
     brightness(1.04);
 }
@@ -1513,20 +1490,6 @@ body {
 }
 .btn.lg:hover {
   transform: translateY(-1px);
-}
-.lg-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 17px 26px;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--ink);
-  text-decoration: none;
-  transition: transform 0.4s var(--lg-spring);
-}
-.lg-pill:hover {
-  transform: translateY(-1px) scale(1.02);
 }
 
 .pillar__visual.lg {
