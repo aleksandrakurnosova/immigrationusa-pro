@@ -210,10 +210,12 @@ void main() {
     let raf = 0;
     let last = 0;
     let visible = true;
+    let fitW = 0;
 
     function fit() {
       const r = canvas.getBoundingClientRect();
       if (!r.width || !r.height) return false;
+      fitW = canvas.clientWidth;
       const small = mobile.matches;
       const dpr = Math.min(window.devicePixelRatio || 1, small ? 2 : 1.5);
       frameMs = small ? 50 : 33;
@@ -304,6 +306,8 @@ void main() {
     canvas.addEventListener("webglcontextlost", () => canvas.remove());
 
     new ResizeObserver(() => {
+      // на мобильных высота «плавает» вместе с панелями браузера — реагируем только на ширину
+      if (mobile.matches && canvas.clientWidth === fitW) return;
       if (fit()) draw(last / 1000);
     }).observe(canvas);
 
