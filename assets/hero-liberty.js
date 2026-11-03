@@ -34,7 +34,11 @@ void main() {
 }`;
 
   const FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 uniform vec3 uTint, uDeep;
 uniform float uTime;
 varying vec3 vN;
@@ -127,10 +131,9 @@ void main() {
   }
 
   function init(data) {
-    const small = mobile.matches;
     const gl = canvas.getContext("webgl", {
       alpha: true,
-      antialias: !small,
+      antialias: true,
       depth: true,
       premultipliedAlpha: true,
       powerPreference: "low-power",
@@ -212,7 +215,7 @@ void main() {
       const r = canvas.getBoundingClientRect();
       if (!r.width || !r.height) return false;
       const small = mobile.matches;
-      const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, small ? 2 : 1.5);
       frameMs = small ? 50 : 33;
       canvas.width = Math.round(r.width * dpr);
       canvas.height = Math.round(r.height * dpr);
