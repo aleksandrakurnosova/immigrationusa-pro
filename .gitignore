@@ -3,3 +3,8 @@ node_modules
 .vercel
 
 .vercel
+
+# исходники 3D-модели (на сайте используется только assets/liberty.bin)
+assets/*.glb
+assets/*.usdz
+assets/*.zip

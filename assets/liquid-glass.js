@@ -45,19 +45,10 @@
       group.links.forEach((a) => a.classList.remove('is-active'));
       return;
     }
-    const prev = lens.dataset.x ? Number(lens.dataset.x) : link.offsetLeft;
-    const x = link.offsetLeft;
-    lens.dataset.x = String(x);
     lens.style.opacity = '1';
     lens.style.width = `${link.offsetWidth}px`;
     lens.style.height = `${link.offsetHeight}px`;
-    lens.style.transform = `translate(${x}px, ${link.offsetTop}px)`;
-
-    if (!reduce && Math.abs(x - prev) > 4) {
-      lens.classList.remove('is-moving');
-      void lens.offsetWidth;
-      lens.classList.add('is-moving');
-    }
+    lens.style.transform = `translate(${link.offsetLeft}px, ${link.offsetTop}px)`;
     group.links.forEach((a) => a.classList.toggle('is-active', a === link));
   }
 
@@ -67,7 +58,6 @@
       a.addEventListener('focus', () => place(group, a));
     });
     group.nav.addEventListener('pointerleave', () => place(group, group.active));
-    group.lens && group.lens.addEventListener('animationend', () => group.lens.classList.remove('is-moving'));
   });
 
   const ids = ['top', 'directions', 'about', 'approach', 'reels', 'contact'];

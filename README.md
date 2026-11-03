@@ -21,7 +21,8 @@ PORT=4173 npm run dev  # если порт 3000 занят
 index.html             страница сайта
 assets/style.css       стили (база + слой Liquid Glass в конце файла)
 assets/liquid-glass.js блик за курсором, линза в навигации, активная секция
-assets/hero-flag.js    стеклянный развевающийся флаг в hero (canvas 2D)
+assets/hero-liberty.js         стеклянная статуя Свободы в hero (чистый WebGL, грузится после load)
+assets/liberty.bin             модель статуи: сжатые позиции, нормали, индексы (CC BY 4.0, Gravity Jack)
 assets/radar-deck.js   смена документов в карточке Radar
 shared/config.js       контакты, Instagram, ссылка «Проверить регистрацию»
 shared/site.js         меню, появление при скролле, подстановка контактов

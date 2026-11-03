@@ -53,14 +53,6 @@
     document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
   }
 
-  const header = document.querySelector('[data-header]');
-  if (header) {
-    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
-
-    requestAnimationFrame(onScroll);
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const items = document.querySelectorAll('[data-reveal]');
   if (reduce || !('IntersectionObserver' in window)) {
