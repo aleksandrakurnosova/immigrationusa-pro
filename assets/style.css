@@ -225,6 +225,7 @@ ol {
 }
 .hero {
   isolation: isolate;
+  --hero-indent: 41.333%;
 }
 .hero__liberty {
   position: absolute;
@@ -244,13 +245,21 @@ ol {
   opacity: 1;
 }
 .hero__meta,
-.hero__title {
-  margin-left: 41.333%;
+.hero__title,
+.hero__bottom {
+  margin-left: var(--hero-indent);
+}
+@media (max-width: 1080px) {
+  .hero {
+    --hero-indent: 36%;
+  }
+  .hero__liberty {
+    width: 40%;
+  }
 }
 @media (max-width: 760px) {
-  .hero__meta,
-  .hero__title {
-    margin-left: 0;
+  .hero {
+    --hero-indent: 0;
   }
   .hero__liberty {
     width: 100%;
@@ -267,7 +276,7 @@ ol {
   margin-bottom: clamp(36px, 6vh, 72px);
 }
 .hero__title {
-  font-family: "Tenor Sans", var(--sans);
+  font-family: var(--wix), var(--sans);
   font-weight: 400;
   font-size: clamp(44px, 6.2vw, 104px);
   line-height: 1;
@@ -279,19 +288,16 @@ ol {
 }
 .hero__bottom {
   margin-top: clamp(40px, 7vh, 88px);
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  column-gap: 24px;
-  align-items: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .hero__lead {
-  grid-column: 7 / 11;
-  font-size: 18px;
+  font-size: clamp(16px, 1.4vw, 18px);
   color: var(--ink-2);
   max-width: 30em;
 }
 .hero__actions {
-  grid-column: 7 / 13;
   display: flex;
   align-items: center;
   gap: 28px;
@@ -996,12 +1002,6 @@ ol {
 }
 
 @media (max-width: 1080px) {
-  .hero__lead {
-    grid-column: 5 / 13;
-  }
-  .hero__actions {
-    grid-column: 5 / 13;
-  }
   .pillar__text {
     grid-column: 3 / 13;
   }
@@ -1701,15 +1701,22 @@ body {
   margin-top: 14px;
 }
 .hero__person {
-  grid-column: 7 / 11;
+  max-width: 30em;
   display: flex;
   flex-direction: column;
   gap: 4px;
   margin-top: 28px;
-  padding-left: 16px;
-  border-left: 1px solid var(--accent);
+  /* padding-left: 16px;
+  border-left: 1px solid var(--accent); */
   font-size: 14px;
   color: var(--muted);
+
+  background: var(--lg-fill);
+  border-radius: 20px;
+  padding: 17px;
+  border: none;
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.04);
+  box-shadow: var(--lg-rim), var(--lg-shadow);
 }
 .hero__person b {
   font-size: 16px;
@@ -1758,7 +1765,7 @@ body {
   color: var(--ink-2);
 }
 .contact__side {
-  grid-column: 1 / 6;
+  grid-column: 1 / 7;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1798,9 +1805,6 @@ body {
 @media (max-width: 1080px) {
   .nav a[href="#top"] {
     display: none;
-  }
-  .hero__person {
-    grid-column: 5 / 13;
   }
   .footer__cols > .footer__legal {
     grid-column: 1 / 13;
