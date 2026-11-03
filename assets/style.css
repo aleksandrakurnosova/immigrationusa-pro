@@ -263,11 +263,9 @@ ol {
   }
   .hero__liberty {
     width: 100%;
-    /* от ширины, а не от вьюпорта: во встроенных браузерах (Telegram iOS)
-       высота окна меняется при скролле и статую дёргало */
-    height: 170vw;
+    height: 100svh;
     max-height: 100%;
-    top: 20%;
+    top: 38%;
   }
 }
 .hero__meta {
@@ -981,6 +979,10 @@ ol {
   font-size: 13px;
   color: var(--muted);
   padding-bottom: 24px;
+}
+.footer__credit {
+  font-size: 9px;
+  opacity: 0.25;
 }
 .footer__credit a {
   color: inherit;
@@ -1724,6 +1726,7 @@ body {
   font-size: 16px;
   font-weight: 600;
   color: var(--ink);
+  font-family: var(--wix);
 }
 .dir__code small {
   font-size: 0.42em;
@@ -1842,7 +1845,7 @@ body {
   .hero {
     padding-top: 88px;
     overflow: hidden;
-    padding-bottom: 200px;
+    padding-bottom: 170px;
   }
 }
 
