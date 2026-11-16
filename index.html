@@ -8,9 +8,9 @@
     </title>
     <meta
       name="description"
-      content="Ksusha California — Оксана Кавун, зарегистрированный иммиграционный консультант в Калифорнии. Помощь с подготовкой визовых и иммиграционных документов в США: EB-1, EB-2 / NIW, B-2, U4U / Re-Parole."
+      content="Ksusha California — Оксана Кавун, зарегистрированный иммиграционный консультант в Калифорнии. Помощь с подготовкой визовых и иммиграционных документов в США: EB-1, EB-2 / NIW, B-1/B-2, U4U / Re-Parole."
     />
-    <meta name="theme-color" content="#F7FDFD" />
+    <meta name="theme-color" content="#F6FAFD" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <script>
@@ -22,7 +22,7 @@
           var l = document.createElement("link");
           l.rel = "stylesheet";
           l.href =
-            "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap";
+            "https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap";
           document.head.appendChild(l);
         }
 
@@ -39,10 +39,10 @@
     <noscript
       ><link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"
     /></noscript>
     <link
-      href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400..800&family=Tenor+Sans&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
       rel="stylesheet"
     />
     <link
@@ -100,16 +100,32 @@
         <span class="wordmark__a">Ksusha</span
         ><span class="wordmark__b">California</span>
       </a>
-      <nav class="lg-nav__links" aria-label="Основная навигация" data-lg-tabs>
+      <nav
+        class="lg-nav__links"
+        id="site-menu"
+        aria-label="Основная навигация"
+        data-lg-tabs
+        data-nav-menu
+      >
         <span class="lg-lens" aria-hidden="true"></span>
         <a href="#top">Главная</a>
         <a href="#directions">Направления</a>
         <a href="#about">Обо мне</a>
-        <a href="#approach">Подход</a>
+        <a href="#approach">Реализация</a>
         <a href="#reels">Reels</a>
         <a href="#contact">Контакты</a>
       </nav>
       <a class="lg-nav__cta lg lg--dark" href="#contact">Связаться</a>
+      <button
+        class="lg-nav__toggle"
+        type="button"
+        aria-label="Меню"
+        aria-controls="site-menu"
+        aria-expanded="false"
+        data-nav-toggle
+      >
+        <span aria-hidden="true"></span>
+      </button>
     </header>
 
     <nav class="lg-tabbar lg" aria-label="Разделы" data-lg-tabs>
@@ -155,7 +171,7 @@
           />
           <circle cx="4" cy="18" r="2" fill="currentColor" />
           <circle cx="20" cy="6" r="2" fill="currentColor" /></svg
-        ><span>Подход</span></a
+        ><span>Реализация</span></a
       >
       <a href="#reels"
         ><svg viewBox="0 0 24 24" aria-hidden="true">
@@ -186,32 +202,41 @@
 
     <main id="main">
       <section class="hero wrap" id="top">
-        <canvas class="hero__liberty" data-hero-liberty aria-hidden="true"></canvas>
+        <video
+          class="hero__flag"
+          data-hero-flag
+          data-src="/assets/flag.mp4"
+          poster="/assets/flag-poster.webp"
+          width="1200"
+          height="912"
+          muted
+          loop
+          playsinline
+          disablepictureinpicture
+          disableremoteplayback
+          preload="none"
+          tabindex="-1"
+          aria-hidden="true"
+        ></video>
         <div class="hero__meta">
           <span class="label">Калифорния, США</span>
         </div>
         <h1 class="hero__title">
-          <span class="line">Иммиграция в&nbsp;США</span>
-          <span class="line">по&nbsp;шагам для</span>
-          <span class="line">вас и&nbsp;вашей семьи</span>
+          <span class="hero__title-main"
+            >Ваш путь к визе и иммиграции в США</span
+          >
         </h1>
         <div class="hero__bottom">
           <div class="hero__lead">
             <p>
-              Помогаю с&nbsp;подготовкой визовых и&nbsp;иммиграционных
-              документов в&nbsp;США.
-            </p>
-            <p>
-              Не&nbsp;знаете, с&nbsp;чего начать или к&nbsp;кому обратиться?
-              Расскажите о&nbsp;своей ситуации, и&nbsp;мы
-              обсудим ваш запрос и&nbsp;дальнейшие шаги.
+              Помогаю с подготовкой визовых и иммиграционных документов в США.
             </p>
           </div>
           <p class="hero__person">
             <b>Оксана Кавун</b>
             <span
-              >Зарегистрированный иммиграционный консультант в&nbsp;Калифорнии.
-              Адвокатом не&nbsp;являюсь.</span
+              >Зарегистрированный иммиграционный консультант
+              в&nbsp;Калифорнии. Адвокатом не&nbsp;являюсь.</span
             >
           </p>
           <div class="hero__actions">
@@ -226,44 +251,42 @@
         <div class="section-head">
           <span class="label">Направления</span>
           <h2 class="h2 section-head__title" data-reveal>
-            С&nbsp;какими вопросами <em>можно обратиться</em>
+            С какими вопросами <em>можно обратиться</em>
           </h2>
           <p class="section-head__note">
-            Помогаю с&nbsp;подготовкой документов по&nbsp;различным визовым
-            и&nbsp;иммиграционным направлениям.
+            Помогаю с подготовкой документов по различным визовым и
+            иммиграционным направлениям.
           </p>
         </div>
         <ol class="dir-list lg">
           <li class="dir" data-reveal>
             <span class="dir__code">EB-1</span>
             <p class="dir__text">
-              Иммиграционное направление для людей с&nbsp;выдающимися
-              профессиональными достижениями и&nbsp;других предусмотренных
-              категорий.
+              Иммиграционное направление для людей с выдающимися
+              профессиональными достижениями и других предусмотренных категорий.
             </p>
             <span class="dir__arrow" aria-hidden="true">↗</span>
           </li>
           <li class="dir" data-reveal>
             <span class="dir__code">EB-2 <small>/ NIW</small></span>
             <p class="dir__text">
-              Иммиграционное направление для специалистов с&nbsp;соответствующей
+              Иммиграционное направление для специалистов с соответствующей
               квалификацией, включая категорию National Interest Waiver.
             </p>
             <span class="dir__arrow" aria-hidden="true">↗</span>
           </li>
           <li class="dir" data-reveal>
-            <span class="dir__code">B-2</span>
+            <span class="dir__code">B-1/B-2</span>
             <p class="dir__text">
-              Документы для гостевых и&nbsp;туристических поездок в&nbsp;США.
+              Документы для гостевых и туристических поездок в США.
             </p>
             <span class="dir__arrow" aria-hidden="true">↗</span>
           </li>
           <li class="dir" data-reveal>
             <span class="dir__code">U4U <small>/ Re-Parole</small></span>
             <p class="dir__text">
-              Помощь с&nbsp;документами для действующих участников программы
-              Uniting for&nbsp;Ukraine, включая вопросы повторного гуманитарного
-              пароля.
+              Помощь с документами для действующих участников программы Uniting
+              for Ukraine, включая вопросы повторного гуманитарного пароля.
             </p>
             <span class="dir__arrow" aria-hidden="true">↗</span>
           </li>
@@ -273,6 +296,82 @@
             >Обсудить мой вопрос <span aria-hidden="true">→</span></a
           >
         </div>
+      </section>
+
+      <section class="ask wrap" id="ask" aria-labelledby="ask-title">
+        <div class="ask__intro">
+          <span class="label">Задать вопрос</span>
+          <h2 class="h2" id="ask-title" data-reveal>
+            Не нашли своё <em>направление?</em>
+          </h2>
+          <p class="ask__note">
+            Опишите ситуацию в паре предложений. Я прочитаю сообщение лично и
+            подскажу, с чего начать работу над документами.
+          </p>
+        </div>
+        <form class="lead lg" data-lead-form data-reveal>
+          <div class="lead__row">
+            <label class="lead__field" for="c2-name"
+              ><span>Имя</span>
+              <input
+                id="c2-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                minlength="2"
+                maxlength="80"
+                placeholder="Ваше имя"
+              />
+            </label>
+            <label class="lead__field" for="c2-contact"
+              ><span>Телефон или Email</span>
+              <input
+                id="c2-contact"
+                name="contact"
+                type="text"
+                autocomplete="on"
+                required
+                maxlength="120"
+                placeholder="Как с вами связаться"
+              />
+            </label>
+          </div>
+          <label class="lead__field" for="c2-message"
+            ><span>Ваш вопрос</span>
+            <textarea
+              id="c2-message"
+              name="message"
+              rows="3"
+              maxlength="1000"
+              placeholder="Например: EB-2 NIW, с чего начать сбор документов?"
+            ></textarea>
+          </label>
+          <input
+            class="lead__hp"
+            type="text"
+            name="company"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+          <input type="hidden" name="page" value="site-directions" />
+          <div class="lead__foot">
+            <button class="btn lg lg--dark" type="submit">
+              Задать вопрос <span aria-hidden="true">→</span>
+            </button>
+            <p
+              class="lead__status"
+              data-lead-status
+              role="status"
+              aria-live="polite"
+            ></p>
+          </div>
+          <p class="lead__legal">
+            Нажимая «Задать вопрос», вы соглашаетесь, что данные будут
+            использованы только для ответа на ваше обращение.
+          </p>
+        </form>
       </section>
 
       <section class="about" id="about">
@@ -285,27 +384,25 @@
           </figure>
           <div class="about__text">
             <p class="about__quote" data-reveal>
-              Приятно познакомиться, я&nbsp;Оксана.
+              Приятно познакомиться, я Оксана.
             </p>
             <div class="about__body lg" data-reveal>
               <p>
-                Я&nbsp;зарегистрированный иммиграционный консультант
-                в&nbsp;Калифорнии.
+                Я зарегистрированный иммиграционный консультант в Калифорнии.
               </p>
               <p>
-                Помогаю людям с&nbsp;подготовкой визовых и&nbsp;иммиграционных
-                документов, организацией работы над ними и&nbsp;сопровождением
-                документальных процессов.
+                Помогаю людям с подготовкой визовых и иммиграционных документов,
+                организацией работы над ними и сопровождением документальных
+                процессов.
               </p>
               <p>
-                Я&nbsp;понимаю, насколько много вопросов может возникать при
+                Я понимаю, насколько много вопросов может возникать при
                 подготовке документов для США. Поэтому для меня важно, чтобы
-                общение было простым, понятным и&nbsp;без лишней сложности.
+                общение было простым, понятным и без лишней сложности.
               </p>
               <p>
-                Со&nbsp;мной можно связаться напрямую, рассказать о&nbsp;своей
-                ситуации и&nbsp;обсудить, какая помощь с&nbsp;документами
-                необходима.
+                Со мной можно связаться напрямую, рассказать о своей ситуации и
+                обсудить, какая помощь с документами необходима.
               </p>
             </div>
           </div>
@@ -316,22 +413,19 @@
         <div class="wrap">
           <div class="approach__head">
             <span class="label">Мой подход</span>
-            <h2 class="h2" data-reveal>
-              Начнём <em>с&nbsp;вашего вопроса</em>
-            </h2>
+            <h2 class="h2" data-reveal>Начнём <em>с вашего вопроса</em></h2>
           </div>
 
           <article class="pillar" data-reveal>
             <div class="pillar__num">01</div>
             <div class="pillar__text">
               <p>
-                Необязательно заранее разбираться во&nbsp;всех иммиграционных
+                Необязательно заранее разбираться во всех иммиграционных
                 процедурах или знать, как правильно сформулировать свой запрос.
               </p>
               <p>
-                Вы&nbsp;можете просто рассказать о&nbsp;своей ситуации,
-                а&nbsp;мы обсудим, какую организационную помощь
-                с&nbsp;документами я&nbsp;могу предложить.
+                Вы можете просто рассказать о своей ситуации, а мы обсудим,
+                какую организационную помощь с документами я могу предложить.
               </p>
             </div>
             <figure class="pillar__visual visual-map lg" aria-hidden="true">
@@ -345,7 +439,7 @@
                 <span class="vm__k">Направления</span>
                 <span class="vm__chip">EB-1</span
                 ><span class="vm__chip is-on">EB-2 / NIW</span
-                ><span class="vm__chip">B-2</span
+                ><span class="vm__chip">B-1/B-2</span
                 ><span class="vm__chip">U4U</span>
               </div>
               <svg
@@ -369,21 +463,50 @@
             <div class="pillar__text">
               <p>
                 Если вам нужна оценка иммиграционного кейса, рассмотрение
-                возможных вариантов или юридическая консультация, я&nbsp;помогу
-                связаться с&nbsp;независимым экспертом, который может
-                предоставлять соответствующие услуги по&nbsp;иммиграционному
-                праву США.
+                возможных вариантов или юридическая консультация, я помогу
+                связаться с независимым экспертом, который может предоставлять
+                соответствующие услуги по иммиграционному праву США.
               </p>
             </div>
             <figure class="pillar__visual visual-docs lg" aria-hidden="true">
               <div class="vd__sheet vd__sheet--3"></div>
               <div class="vd__sheet vd__sheet--2"></div>
-              <div class="vd__sheet vd__sheet--1">
-                <span class="vd__row"><i></i>Анкета и&nbsp;формы</span>
-                <span class="vd__row"><i></i>Подтверждающие документы</span>
-                <span class="vd__row"><i></i>Переводы</span>
-                <span class="vd__row vd__row--todo"
-                  ><i></i>Финальная проверка</span
+              <div class="vd__sheet vd__sheet--1" data-checklist>
+                <span class="vd__row"
+                  ><i
+                    ><svg viewBox="0 0 24 24">
+                      <path
+                        pathLength="1"
+                        d="M5 13.5 9.5 18 21.5 2.5"
+                      /></svg></i
+                  >Анкета и формы</span
+                >
+                <span class="vd__row"
+                  ><i
+                    ><svg viewBox="0 0 24 24">
+                      <path
+                        pathLength="1"
+                        d="M5 13.5 9.5 18 21.5 2.5"
+                      /></svg></i
+                  >Подтверждающие документы</span
+                >
+                <span class="vd__row"
+                  ><i
+                    ><svg viewBox="0 0 24 24">
+                      <path
+                        pathLength="1"
+                        d="M5 13.5 9.5 18 21.5 2.5"
+                      /></svg></i
+                  >Переводы</span
+                >
+                <span class="vd__row"
+                  ><i
+                    ><svg viewBox="0 0 24 24">
+                      <path
+                        pathLength="1"
+                        d="M5 13.5 9.5 18 21.5 2.5"
+                      /></svg></i
+                  >Финальная проверка</span
                 >
               </div>
             </figure>
@@ -394,7 +517,7 @@
               Простое общение. Индивидуальный подход. <em>Личный контакт.</em>
             </p>
             <a class="btn lg lg--dark" href="#contact"
-              >Связаться с&nbsp;Оксаной <span aria-hidden="true">→</span></a
+              >Связаться с Оксаной <span aria-hidden="true">→</span></a
             >
           </div>
         </div>
@@ -403,10 +526,10 @@
       <section class="radar wrap" id="radar">
         <div class="radar__intro">
           <span class="label">Сроки под контролем</span>
-          <h2 class="h2" data-reveal>Ничего <em>не&nbsp;упустим</em></h2>
+          <h2 class="h2" data-reveal>Ничего <em>не упустим</em></h2>
           <p class="radar__note">
-            Отслеживаю сроки действия документов, даты продлений и&nbsp;дедлайны
-            по&nbsp;вашему кейсу и&nbsp;заранее напоминаю о&nbsp;следующем шаге.
+            Отслеживаю сроки действия документов, даты продлений и дедлайны по
+            вашему кейсу и заранее напоминаю о следующем шаге.
           </p>
           <a class="btn lg lg--dark" href="#contact"
             >Обсудить мои сроки <span aria-hidden="true">→</span></a
@@ -416,10 +539,10 @@
           <h3 class="radar-card__title">Radar</h3>
           <hr class="radar-card__rule" />
           <div class="radar-card__row">
-            <span class="radar-card__k">Вы&nbsp;под защитой</span>
+            <span class="radar-card__k">Вы под защитой</span>
             <p>
-              Напоминания о&nbsp;продлениях, окончании сроков действия
-              и&nbsp;дедлайнах&nbsp;— чтобы ничего не&nbsp;потерялось.
+              Напоминания о Re-Parole, продлении EAD, сроках визы B-1/B-2 и
+              ответах на RFE по EB-1 и EB-2 NIW.
             </p>
           </div>
           <div class="radar-card__visual" aria-hidden="true">
@@ -429,7 +552,7 @@
               <div class="rd-photo"><span>Анна К.</span></div>
               <div class="rd-info">
                 <div class="rd-info__head">
-                  <span class="rd-info__doc">I-94</span>
+                  <span class="rd-info__doc">I-94 / I-131</span>
                   <svg viewBox="0 0 24 24">
                     <path
                       d="M7 3h7l5 5v13H7z M14 3v5h5"
@@ -446,19 +569,19 @@
                     <dd>U4U</dd>
                   </div>
                   <div>
-                    <dt>Номер:</dt>
-                    <dd>2143 7246 234</dd>
+                    <dt>Номер I-94:</dt>
+                    <dd>21437246234</dd>
                   </div>
                   <div>
-                    <dt>Выдан:</dt>
+                    <dt>Дата въезда:</dt>
                     <dd>03/02/2025</dd>
                   </div>
                   <div class="is-alert">
-                    <dt>Истекает:</dt>
+                    <dt>Parole Until:</dt>
                     <dd>03/02/2027</dd>
                   </div>
                 </dl>
-                <span class="rd-ping"><i></i>Напоминание о&nbsp;продлении</span>
+                <span class="rd-ping"><i></i>Подача на Re-Parole</span>
               </div>
             </div>
           </div>
@@ -475,18 +598,17 @@
         <div class="wrap reels__head">
           <div>
             <span class="label">Instagram Reels</span>
-            <h2 class="h2">Просто <em>о&nbsp;сложном</em></h2>
+            <h2 class="h2">Просто <em>о сложном</em></h2>
             <p class="reels__intro">
-              Иммиграционные процессы, визовые программы и&nbsp;документы для
-              США могут вызывать множество вопросов. В&nbsp;своих видео
-              я&nbsp;разбираю важные темы, объясняю сложные моменты простым
-              языком и&nbsp;делюсь полезной информацией об&nbsp;иммиграции
-              и&nbsp;жизни в&nbsp;США.
+              Иммиграционные процессы, визовые программы и документы для США
+              могут вызывать множество вопросов. В своих видео я разбираю важные
+              темы, объясняю сложные моменты простым языком и делюсь полезной
+              информацией об иммиграции и жизни в США.
             </p>
           </div>
           <div class="reels__controls">
             <a class="link" data-contact="instagram" href="#contact"
-              >Смотреть больше в&nbsp;Instagram</a
+              >Смотреть больше в Instagram</a
             >
             <button
               class="arrow lg"
@@ -520,7 +642,7 @@
           <div class="reels__empty-text">
             <p class="reels__empty-title">Скоро здесь появятся Reels</p>
             <a class="link" data-contact="instagram" href="#contact"
-              >Смотреть больше в&nbsp;Instagram</a
+              >Смотреть больше в Instagram</a
             >
           </div>
         </div>
@@ -534,21 +656,31 @@
         <div class="contact__grid">
           <div class="contact__side">
             <p class="contact__lead">
-              Расскажите немного о&nbsp;себе и&nbsp;о&nbsp;том, что вас
-              интересует.
+              Расскажите немного о себе и о том, что вас интересует.
             </p>
             <p class="contact__lead">
-              Можно написать мне напрямую в&nbsp;удобном мессенджере или
-              оставить сообщение через форму на&nbsp;сайте.
-              Я&nbsp;лично ознакомлюсь с&nbsp;вашим обращением
-              и&nbsp;свяжусь с&nbsp;вами.
+              Можно написать мне напрямую в удобном мессенджере или оставить
+              сообщение через форму на сайте. Я лично ознакомлюсь с вашим
+              обращением и свяжусь с вами.
             </p>
             <ul class="channels lg">
               <li>
                 <a class="channel" data-contact="telegram" href="#contact"
                   ><span class="channel__name"
                     ><span class="channel__badge"
-                      ><svg class="channel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.5M21 4l-3 16-9-6.5M21 4 9 13.5V19l3-3.2" /></svg></span
+                      ><svg
+                        class="channel__icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M21 4 3 11l6 2.5M21 4l-3 16-9-6.5M21 4 9 13.5V19l3-3.2"
+                        /></svg></span
                     >Telegram</span
                   ><small data-contact-label="telegram"
                     >@Ksusha_California</small
@@ -556,10 +688,52 @@
                 >
               </li>
               <li>
+                <a class="channel" data-contact="whatsapp" href="#contact"
+                  ><span class="channel__name"
+                    ><span class="channel__badge"
+                      ><svg
+                        class="channel__icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.3z" />
+                        <path
+                          d="M9.2 8.2c-.3 2.9 3.2 6.6 6.4 6.5l.9-1.4-1.9-1-.9.8c-1-.5-1.9-1.4-2.4-2.4l.8-.9-1-1.9z"
+                        /></svg></span
+                    >WhatsApp</span
+                  ><small data-contact-label="whatsapp"
+                    >Написать в WhatsApp</small
+                  ></a
+                >
+              </li>
+              <li>
                 <a class="channel" data-contact="instagram" href="#contact"
                   ><span class="channel__name"
                     ><span class="channel__badge"
-                      ><svg class="channel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r=".7" fill="currentColor" stroke="none" /></svg></span
+                      ><svg
+                        class="channel__icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle
+                          cx="17.3"
+                          cy="6.7"
+                          r=".7"
+                          fill="currentColor"
+                          stroke="none"
+                        /></svg></span
                     >Instagram</span
                   ><small data-contact-label="instagram"
                     >@ksusha_california</small
@@ -567,10 +741,45 @@
                 >
               </li>
               <li>
+                <a class="channel" data-contact="facebook" href="#contact"
+                  ><span class="channel__name"
+                    ><span class="channel__badge"
+                      ><svg
+                        class="channel__icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                        <path
+                          d="M16 7.5h-1.6A2.4 2.4 0 0 0 12 9.9V21M9 12.5h6"
+                        /></svg></span
+                    >Facebook</span
+                  ><small data-contact-label="facebook"
+                    >Страница в Facebook</small
+                  ></a
+                >
+              </li>
+              <li>
                 <a class="channel" data-contact="email" href="#contact"
                   ><span class="channel__name"
                     ><span class="channel__badge"
-                      ><svg class="channel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></svg></span
+                      ><svg
+                        class="channel__icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="3" y="5" width="18" height="14" rx="3" />
+                        <path d="m4 7 8 6 8-6" /></svg></span
                     >Email</span
                   ><small data-contact-label="email"
                     >support@immigrationusa.pro</small
@@ -603,7 +812,7 @@
                   autocomplete="on"
                   required
                   maxlength="120"
-                  placeholder="Как с&nbsp;вами связаться"
+                  placeholder="Как с вами связаться"
                 />
               </label>
             </div>
@@ -614,7 +823,7 @@
                 name="message"
                 rows="4"
                 maxlength="1000"
-                placeholder="Расскажите коротко о&nbsp;своём вопросе"
+                placeholder="Расскажите коротко о своём вопросе"
               ></textarea>
             </label>
             <input
@@ -650,7 +859,7 @@
       <div class="wrap">
         <div class="footer__top">
           <p class="footer__claim">
-            Иммиграция в&nbsp;США по&nbsp;шагам для вас и&nbsp;вашей семьи.
+            Иммиграция в США по шагам для вас и вашей семьи.
           </p>
           <a class="btn lg" href="#contact"
             >Связаться <span aria-hidden="true">→</span></a
@@ -662,7 +871,7 @@
             <a href="#top">Главная</a>
             <a href="#directions">Направления</a>
             <a href="#about">Обо мне</a>
-            <a href="#approach">Подход</a>
+            <a href="#approach">Реализация</a>
             <a href="#reels">Reels</a>
             <a href="#contact">Контакты</a>
           </div>
@@ -670,26 +879,57 @@
             <h3>Направления</h3>
             <a href="#directions">EB-1</a>
             <a href="#directions">EB-2 / NIW</a>
-            <a href="#directions">B-2</a>
+            <a href="#directions">B-1/B-2</a>
             <a href="#directions">U4U / Re-Parole</a>
           </div>
           <div>
             <h3>Связь</h3>
-            <a data-contact="telegram" href="#contact">Telegram</a>
-            <a data-contact="instagram" href="#contact">Instagram</a>
-            <a data-contact="email" href="#contact">Email</a>
+            <a class="footer__social" data-contact="telegram" href="#contact"
+              ><span class="channel__badge"
+                ><svg class="channel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 4 3 11l6 2.5M21 4l-3 16-9-6.5M21 4 9 13.5V19l3-3.2" /></svg></span
+              >Telegram</a
+            >
+            <a class="footer__social" data-contact="whatsapp" href="#contact"
+              ><span class="channel__badge"
+                ><svg class="channel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.3z" />
+                  <path d="M9.2 8.2c-.3 2.9 3.2 6.6 6.4 6.5l.9-1.4-1.9-1-.9.8c-1-.5-1.9-1.4-2.4-2.4l.8-.9-1-1.9z" /></svg></span
+              >WhatsApp</a
+            >
+            <a class="footer__social" data-contact="instagram" href="#contact"
+              ><span class="channel__badge"
+                ><svg class="channel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.3" cy="6.7" r=".7" fill="currentColor" stroke="none" /></svg></span
+              >Instagram</a
+            >
+            <a class="footer__social" data-contact="facebook" href="#contact"
+              ><span class="channel__badge"
+                ><svg class="channel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <path d="M16 7.5h-1.6A2.4 2.4 0 0 0 12 9.9V21M9 12.5h6" /></svg></span
+              >Facebook</a
+            >
+            <a class="footer__social" data-contact="email" href="#contact"
+              ><span class="channel__badge"
+                ><svg class="channel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="3" />
+                  <path d="m4 7 8 6 8-6" /></svg></span
+              >Email</a
+            >
           </div>
           <div class="footer__legal">
-            <p>Помощь с&nbsp;визовыми и&nbsp;иммиграционными документами.</p>
+            <p>Помощь с визовыми и иммиграционными документами.</p>
             <p>
               <b>Оксана Кавун</b><br />Зарегистрированный иммиграционный
-              консультант в&nbsp;Калифорнии.
+              консультант в Калифорнии.
             </p>
             <p>
-              Адвокатом не&nbsp;являюсь и&nbsp;юридических консультаций
-              не&nbsp;предоставляю. При необходимости помогу связаться
-              с&nbsp;независимым специалистом, имеющим соответствующие
-              полномочия.
+              Адвокатом не являюсь и юридических консультаций не предоставляю.
+              При необходимости помогу связаться с независимым специалистом,
+              имеющим соответствующие полномочия.
             </p>
             <a
               class="footer__verify"
@@ -702,14 +942,6 @@
         </div>
         <div class="footer__base">
           <span>© <span data-year>2026</span> Ksusha California</span>
-          <span class="footer__credit"
-            >3D-модель: «<a
-              href="https://sketchfab.com/3d-models/statue-of-liberty-84094e8d5e724b5c882cf576ca12e44e"
-              target="_blank"
-              rel="noopener"
-              >Statue Of Liberty</a
-            >», Gravity Jack, CC&nbsp;BY&nbsp;4.0</span
-          >
           <a href="#top">Наверх ↑</a>
         </div>
       </div>
@@ -722,8 +954,10 @@
     <script src="/shared/site.js" defer></script>
     <script src="/shared/reels.js" defer></script>
     <script src="/shared/form.js" defer></script>
+    <script src="/assets/hero-person.js" defer></script>
     <script src="/assets/liquid-glass.js" defer></script>
-    <script src="/assets/hero-liberty.js" defer></script>
+    <script src="/assets/hero-flag.js" defer></script>
     <script src="/assets/radar-deck.js" defer></script>
+    <script src="/assets/checklist.js" defer></script>
   </body>
 </html>

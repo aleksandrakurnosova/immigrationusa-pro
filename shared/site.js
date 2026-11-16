@@ -3,16 +3,22 @@
   const ig = (cfg.instagram && cfg.instagram.username) || '';
   const tg = (cfg.contacts.telegram || '').replace(/^@/, '');
   const email = cfg.contacts.email || '';
+  const wa = String(cfg.contacts.whatsapp || '').replace(/\D/g, '');
+  const fb = String(cfg.contacts.facebook || '').trim().replace(/^@/, '');
 
   const links = {
     telegram: tg ? `https://t.me/${tg}` : '',
     email: email ? `mailto:${email}` : '',
     instagram: ig ? `https://www.instagram.com/${ig}/` : '',
+    whatsapp: wa ? `https://wa.me/${wa}` : '',
+    facebook: !fb ? '' : /^https?:\/\//.test(fb) ? fb : `https://www.facebook.com/${fb}`,
     registration: cfg.registrationUrl || '',
   };
   const labels = {
     telegram: tg ? `@${tg}` : '',
     instagram: ig ? `@${ig}` : '',
+    whatsapp: wa ? `+${wa}` : '',
+    facebook: fb && !/^https?:\/\//.test(fb) ? fb : '',
     email,
   };
 
@@ -48,9 +54,17 @@
       toggle.setAttribute('aria-expanded', String(open));
       document.documentElement.classList.toggle('nav-open', open);
     };
-    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
     menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
-    document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !isOpen()) return;
+      setOpen(false);
+      toggle.focus();
+    });
+    document.addEventListener('click', (e) => {
+      if (isOpen() && !menu.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+    });
   }
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

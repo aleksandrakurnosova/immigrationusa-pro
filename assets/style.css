@@ -1,6 +1,35 @@
+/* ==========================================================================
+   ПАЛИТРА «Патина» (предыдущая, до 2026-11-09): шалфейно-зелёный акцент
+   + песочно-персиковые пятна. Чтобы восстановить — раскомментировать
+   значения ниже и заменить ими соответствующие токены в :root.
+
+  --cool: #f7fdfd;
+  --accent: #457368;
+  --accent-soft: #a9cfc3;
+  --accent-tint: #e4f1ec;
+  --accent-rgb: 69, 115, 104;
+  --accent-soft-rgb: 169, 207, 195;
+  --alert: #9b3f32;
+  --alert-tint: #f6e7e3;          (не было, ошибки красились #9b3f32)
+  --is-alert / .rd-ping:          использовали --accent / --accent-tint
+  --ink-deep: #141e1d;
+  --rule: #9aa4a1;
+  --page: #f3f8f6;
+  --page-mid: #eef6f2;
+  --shade-rgb: 19, 52, 45;
+  --dark-glass-rgb: 20, 32, 29;
+  --blob-1-rgb: 178, 222, 207;
+  --blob-2-rgb: 150, 200, 184;
+  --blob-warm-rgb: 240, 214, 190;
+  --rim-warm-rgb: 240, 206, 184;
+  meta theme-color: #F7FDFD
+   ========================================================================== */
+
+/* ПАЛИТРА «Небо» (текущая): небесно-голубой — основной акцент,
+   приглушённый красный — внимание, ошибки, срочные напоминания. */
 :root {
   --white: #ffffff;
-  --cool: #f7fdfd;
+  --cool: #f6fafd;
   --warm: #f5f2ef;
   --gray: #ededee;
   --bg: var(--white);
@@ -9,16 +38,38 @@
   --ink: #0d0c0c;
   --ink-2: #2b2724;
   --ink-hover: #292524;
+  --ink-deep: #121a24;
   --muted: #5a534e;
   --stone: #7b7b7b;
+  --rule: #9ea9b4;
   --line: rgba(13, 12, 12, 0.1);
-  --accent: #457368;
-  --accent-soft: #a9cfc3;
-  --accent-tint: #e4f1ec;
+
+  --accent: #3b6e96;
+  --accent-soft: #b9d6ec;
+  --accent-tint: #e7f1f9;
+  --accent-rgb: 59, 110, 150;
+  --accent-soft-rgb: 185, 214, 236;
+  /* глубокий тёмно-синий: акцентные слова в заголовках .h2 */
+  --navy: #1d3a5c;
+
+  --alert: #a2453d;
+  --alert-soft: #e9c3bd;
+  --alert-tint: #f7e9e6;
+  --alert-rgb: 162, 69, 61;
+
+  --page: #f3f7fb;
+  --page-mid: #edf3f9;
+  --shade-rgb: 18, 38, 58;
+  --dark-glass-rgb: 18, 30, 44;
+  --blob-1-rgb: 190, 218, 240;
+  --blob-2-rgb: 160, 196, 226;
+  --blob-warm-rgb: 240, 214, 208;
+  --rim-warm-rgb: 236, 200, 194;
+
   --on-dark: #ffffff;
   --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
-  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --wix: "Wix Madefor Display", "Geist", system-ui, sans-serif;
+  --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wix: var(--sans);
   --gutter: clamp(20px, 4vw, 56px);
   --max: 1440px;
 
@@ -117,8 +168,11 @@ ol {
 .hero__title em,
 .contact__title em,
 .approach__motto em {
-  color: var(--stone);
+  color: var(--navy);
   font-weight: inherit;
+}
+.h2 em {
+  color: var(--navy);
 }
 
 .btn {
@@ -202,7 +256,6 @@ ol {
 .hero__meta,
 .hero__title,
 .hero__lead,
-.hero__person,
 .hero__actions {
   animation: hero-in 0.9s var(--ease) both;
 }
@@ -212,9 +265,6 @@ ol {
 .hero__lead {
   animation-delay: 0.1s;
 }
-.hero__person {
-  animation-delay: 0.15s;
-}
 .hero__actions {
   animation-delay: 0.2s;
 }
@@ -223,26 +273,46 @@ ol {
     transform: translateY(18px);
   }
 }
+/* без isolation: флаг (z-index: -1) смешивается с фоном страницы .lg-backdrop */
 .hero {
-  isolation: isolate;
   --hero-indent: 41.333%;
 }
-.hero__liberty {
+.hero__flag {
   position: absolute;
   z-index: -1;
-  top: -10%;
-  left: 0;
-  /* width: 52%; */
-  width: 46%;
-  height: 100%;
+  top: 96px;
+  left: -5%;
+  width: 54%;
+  /* высота из атрибутов width/height ролика — без скачков вёрстки */
+  height: auto;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent);
-  mask-image: linear-gradient(180deg, #000 88%, transparent);
-  opacity: 0;
-  transition: opacity 1.6s var(--ease);
+  /* фон ролика выровнен в белый: multiply растворяет его в фоне страницы */
+  mix-blend-mode: multiply;
+  /* пастель: ~25% белого (contrast k + brightness 2/(1+k) держат белый
+     ровно 255, иначе multiply покажет серый прямоугольник), затем
+     saturate > 1 возвращает цвет, чтобы оттенки не уходили в серое */
+  filter: contrast(0.5) brightness(1.333) saturate(1.4);
+  /* сверху прячем навершие флагштока: камера в ролике чуть качается по вертикали */
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent,
+    #000 7%,
+    #000 84%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent,
+    #000 7%,
+    #000 84%,
+    transparent
+  );
+  animation: hero-flag-in 1.6s var(--ease) both;
 }
-.hero__liberty.is-ready {
-  opacity: 1;
+@keyframes hero-flag-in {
+  from {
+    opacity: 0;
+  }
 }
 .hero__meta,
 .hero__title,
@@ -253,38 +323,56 @@ ol {
   .hero {
     --hero-indent: 36%;
   }
-  .hero__liberty {
-    width: 40%;
+  .hero__flag {
+    width: 46%;
   }
 }
 @media (max-width: 760px) {
   .hero {
     --hero-indent: 0;
   }
-  .hero__liberty {
-    width: 100%;
-    height: 100svh;
-    max-height: 100%;
-    top: 38%;
+  .hero__flag {
+    width: 104%;
+    left: -6%;
+    /* полотно на 130px ниже верха блока */
+    top: calc(40% + 104px);
+    opacity: 0.92;
   }
 }
 .hero__meta {
   display: flex;
   justify-content: space-between;
-  border-top: 1px solid #9aa4a1;
+  border-top: 1px solid var(--rule);
   padding-top: 14px;
   margin-bottom: clamp(36px, 6vh, 72px);
 }
+/* Заголовок из двух смысловых частей, без декора: главная мысль — крупно,
+   уточнение («как» и «для кого») — мельче, курсивом, приглушённым цветом.
+   Паузу между частями задаёт gap, переносы естественные (text-wrap: balance). */
 .hero__title {
-  font-family: var(--wix), var(--sans);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 2.6vw, 44px);
+  max-width: 7em;
+  font-family: "EB Garamond", Georgia, serif;
   font-weight: 400;
-  font-size: clamp(44px, 6.2vw, 104px);
-  line-height: 1;
-  letter-spacing: -0.05em;
-  color: #141e1d;
+  font-size: clamp(46px, 5.8vw, 96px);
+  color: var(--ink-deep);
 }
-.hero__title .line {
+.hero__title-main {
   display: block;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.hero__title-sub {
+  display: block;
+  max-width: 17em;
+  font-size: 0.42em;
+  line-height: 1.22;
+  letter-spacing: -0.005em;
+  color: var(--muted);
+  text-wrap: balance;
 }
 .hero__bottom {
   margin-top: clamp(40px, 7vh, 88px);
@@ -466,14 +554,90 @@ ol {
   flex: none;
   position: relative;
 }
-.vd__row:not(.vd__row--todo) i::after {
-  content: "";
+.vd__row svg {
+  /* галочка крупнее квадрата: хвост уходит вверх-вправо за рамку */
   position: absolute;
-  inset: 3px;
-  background: var(--accent);
+  left: -3px;
+  top: -9px;
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--alert);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.vd__row--todo {
+.vd__row path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+/* Анимация: checklist.js ставит is-pending до появления, is-play — при входе в экран,
+   is-paused — когда лист ушёл с экрана. Цикл бесконечный: галочки прорисовываются
+   по очереди, держатся, по очереди стираются, пауза — и заново.
+   Без JS и при reduced-motion — сразу финальное состояние (все отмечены). */
+.vd__sheet--1.is-pending .vd__row,
+.vd__sheet--1.is-play .vd__row {
   color: var(--muted);
+}
+.vd__sheet--1.is-pending path,
+.vd__sheet--1.is-play path {
+  stroke-dashoffset: 1;
+}
+.vd__sheet--1.is-play .vd__row {
+  --d: calc(0.35s + var(--i, 0) * 0.55s);
+  animation: vd-done 7s var(--ease) var(--d) infinite both;
+}
+.vd__sheet--1.is-play path {
+  animation: vd-draw 7s cubic-bezier(0.65, 0, 0.35, 1) var(--d) infinite both;
+}
+.vd__sheet--1.is-paused .vd__row,
+.vd__sheet--1.is-paused path {
+  animation-play-state: paused;
+}
+.vd__row:nth-child(2) {
+  --i: 1;
+}
+.vd__row:nth-child(3) {
+  --i: 2;
+}
+.vd__row:nth-child(4) {
+  --i: 3;
+}
+/* 7s: 0–8% рисуется, до 55% держится, 55–62% стирается, дальше пусто
+   (≈1.6s все отмечены, ≈1s все пустые перед новым кругом) */
+@keyframes vd-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  8%,
+  55% {
+    stroke-dashoffset: 0;
+  }
+  62%,
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes vd-done {
+  0%,
+  3% {
+    color: var(--muted);
+  }
+  12%,
+  55% {
+    color: var(--ink);
+  }
+  64%,
+  100% {
+    color: var(--muted);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vd__sheet--1 .vd__row,
+  .vd__sheet--1 path {
+    animation: none !important;
+  }
 }
 
 .directions {
@@ -516,7 +680,7 @@ ol {
 }
 .dir__code {
   grid-column: 1 / 5;
-  font-family: var(--wix);
+  font-family: "EB Garamond", Georgia, serif;
   font-weight: 400;
   font-size: clamp(48px, 6.1vw, 104px);
   line-height: 0.9;
@@ -892,7 +1056,7 @@ ol {
 }
 .lead[data-state="error"] .lead__status,
 .lead[data-state="invalid"] .lead__status {
-  color: #9b3f32;
+  color: var(--alert);
 }
 .lead__legal {
   font-size: 13px;
@@ -980,13 +1144,6 @@ ol {
   color: var(--muted);
   padding-bottom: 24px;
 }
-.footer__credit {
-  font-size: 9px;
-  opacity: 0.25;
-}
-.footer__credit a {
-  color: inherit;
-}
 .footer__giant {
   pointer-events: none;
   font-family: var(--wix);
@@ -1034,16 +1191,18 @@ ol {
     gap: 4px;
   }
   .hero__title {
-    font-size: clamp(28px, 8.6vw, 52px);
-    line-height: 1.04;
-    letter-spacing: -0.035em;
+    font-size: clamp(40px, 11.4vw, 60px);
+    gap: 18px;
+  }
+  .hero__title-sub {
+    font-size: 0.5em;
   }
   .hero__bottom {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    margin-top: 10px;
+    margin-top: 36px;
   }
   .hero__actions {
     flex-wrap: wrap;
@@ -1172,10 +1331,10 @@ ol {
     inset 1px 0 0 rgba(255, 255, 255, 0.35),
     inset -1px 0 0 rgba(255, 255, 255, 0.2),
     inset 0 18px 30px -26px rgba(255, 255, 255, 0.75),
-    inset 0 -18px 30px -24px rgba(69, 115, 104, 0.4);
+    inset 0 -18px 30px -24px rgba(var(--accent-rgb), 0.4);
   --lg-shadow:
-    0 16px 36px -24px rgba(19, 52, 45, 0.35),
-    0 2px 8px -4px rgba(19, 52, 45, 0.1);
+    0 16px 36px -24px rgba(var(--shade-rgb), 0.35),
+    0 2px 8px -4px rgba(var(--shade-rgb), 0.1);
   --lg-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -1183,7 +1342,7 @@ html {
   scroll-padding-top: 96px;
 }
 body {
-  background: #f3f8f6;
+  background: var(--page);
 }
 
 .lg-backdrop {
@@ -1192,7 +1351,12 @@ body {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(180deg, #f7fdfd 0%, #eef6f2 45%, #f5f2ef 100%);
+  background: linear-gradient(
+    180deg,
+    var(--cool) 0%,
+    var(--page-mid) 45%,
+    var(--warm) 100%
+  );
 }
 .lg-backdrop i {
   position: absolute;
@@ -1207,8 +1371,8 @@ body {
   top: -14vw;
   background: radial-gradient(
     circle,
-    rgba(178, 222, 207, 0.95),
-    rgba(178, 222, 207, 0) 70%
+    rgba(var(--blob-1-rgb), 0.95),
+    rgba(var(--blob-1-rgb), 0) 70%
   );
 }
 .lg-backdrop i:nth-child(2) {
@@ -1218,8 +1382,8 @@ body {
   top: 14vh;
   background: radial-gradient(
     circle,
-    rgba(150, 200, 184, 0.85),
-    rgba(150, 200, 184, 0) 70%
+    rgba(var(--blob-2-rgb), 0.85),
+    rgba(var(--blob-2-rgb), 0) 70%
   );
   animation-duration: 32s;
   animation-delay: -8s;
@@ -1231,8 +1395,8 @@ body {
   bottom: -16vw;
   background: radial-gradient(
     circle,
-    rgba(240, 214, 190, 0.9),
-    rgba(240, 214, 190, 0) 70%
+    rgba(var(--blob-warm-rgb), 0.9),
+    rgba(var(--blob-warm-rgb), 0) 70%
   );
   animation-duration: 36s;
 }
@@ -1243,8 +1407,8 @@ body {
   bottom: 2vh;
   background: radial-gradient(
     circle,
-    rgba(69, 115, 104, 0.38),
-    rgba(69, 115, 104, 0) 70%
+    rgba(var(--accent-rgb), 0.38),
+    rgba(var(--accent-rgb), 0) 70%
   );
   animation-duration: 28s;
   animation-delay: -14s;
@@ -1313,8 +1477,8 @@ body {
     145deg,
     #fff,
     rgba(255, 255, 255, 0.1) 35%,
-    rgba(169, 207, 195, 0.75) 62%,
-    rgba(240, 206, 184, 0.6) 80%,
+    rgba(var(--accent-soft-rgb), 0.75) 62%,
+    rgba(var(--rim-warm-rgb), 0.6) 80%,
     rgba(255, 255, 255, 0.9)
   );
   -webkit-mask:
@@ -1330,7 +1494,7 @@ body {
 .lg--dark {
   --lg-fill: linear-gradient(
     135deg,
-    rgba(20, 32, 29, 0.7),
+    rgba(var(--dark-glass-rgb), 0.7),
     rgba(13, 12, 12, 0.56)
   );
   color: #fff;
@@ -1344,8 +1508,8 @@ body {
   background:
     radial-gradient(
       150px 100px at var(--mx, 22%) var(--my, 0%),
-      rgba(169, 207, 195, 0.5),
-      rgba(169, 207, 195, 0) 70%
+      rgba(var(--accent-soft-rgb), 0.5),
+      rgba(var(--accent-soft-rgb), 0) 70%
     ),
     radial-gradient(
       120% 70% at 30% -18%,
@@ -1358,7 +1522,7 @@ body {
     145deg,
     rgba(255, 255, 255, 0.65),
     rgba(255, 255, 255, 0.05) 40%,
-    rgba(169, 207, 195, 0.55) 75%,
+    rgba(var(--accent-soft-rgb), 0.55) 75%,
     rgba(255, 255, 255, 0.3)
   );
 }
@@ -1440,8 +1604,8 @@ body {
     inset 0 1px 0 #fff,
     inset 0 -1px 0 rgba(255, 255, 255, 0.6),
     inset 0 0 0 1px rgba(255, 255, 255, 0.5),
-    inset 0 -6px 12px -8px rgba(69, 115, 104, 0.55),
-    0 6px 16px -8px rgba(19, 52, 45, 0.3);
+    inset 0 -6px 12px -8px rgba(var(--accent-rgb), 0.55),
+    0 6px 16px -8px rgba(var(--shade-rgb), 0.3);
 }
 
 .lg-tabbar,
@@ -1478,7 +1642,7 @@ body {
   backdrop-filter: blur(6px) saturate(180%);
   box-shadow:
     inset 0 1px 0 #fff,
-    0 10px 24px -16px rgba(19, 52, 45, 0.3);
+    0 10px 24px -16px rgba(var(--shade-rgb), 0.3);
 }
 .vd__sheet--3 {
   background: rgba(255, 255, 255, 0.16);
@@ -1503,7 +1667,7 @@ body {
   box-shadow:
     inset 0 1px 0 #fff,
     inset 0 0 0 1px rgba(255, 255, 255, 0.45),
-    0 8px 20px -14px rgba(19, 52, 45, 0.35);
+    0 8px 20px -14px rgba(var(--shade-rgb), 0.35);
   transform: scale(0.96);
   opacity: 0;
   transition:
@@ -1581,7 +1745,7 @@ body {
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.28);
   box-shadow:
-    inset 0 1px 3px rgba(19, 52, 45, 0.14),
+    inset 0 1px 3px rgba(var(--shade-rgb), 0.14),
     inset 0 0 0 1px rgba(255, 255, 255, 0.7);
   transition:
     box-shadow 0.25s,
@@ -1596,10 +1760,10 @@ body {
   background: rgba(255, 255, 255, 0.5);
   box-shadow:
     inset 0 0 0 1.5px var(--accent),
-    0 0 0 4px rgba(169, 207, 195, 0.4);
+    0 0 0 4px rgba(var(--accent-soft-rgb), 0.4);
 }
 .lead :user-invalid {
-  box-shadow: inset 0 0 0 1.5px #9b3f32;
+  box-shadow: inset 0 0 0 1.5px var(--alert);
 }
 
 .footer__cols.lg {
@@ -1615,7 +1779,7 @@ body {
   background: linear-gradient(
     180deg,
     rgba(13, 12, 12, 0.9),
-    rgba(69, 115, 104, 0.55)
+    rgba(var(--accent-rgb), 0.55)
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -1708,26 +1872,145 @@ body {
   max-width: 30em;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-top: 28px;
-  /* padding-left: 16px;
-  border-left: 1px solid var(--accent); */
-  font-size: 14px;
+  gap: clamp(8px, 0.8vw, 10px);
+  margin: 40px 0;
+  font-size: clamp(14px, 1.05vw, 15px);
+  line-height: 1.6;
   color: var(--muted);
 
-  background: var(--lg-fill);
-  border-radius: 20px;
-  padding: 17px;
+  /* стекло плотнее, чем базовое --lg-fill: карточка читается на любом фоне */
+  background: var(--lg-fill), rgba(255, 255, 255, 0.42);
+  border-radius: clamp(22px, 2vw, 26px);
+  padding: clamp(20px, 2.2vw, 28px) clamp(22px, 2.6vw, 32px);
   border: none;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat))
+    brightness(1.04);
   backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.04);
-  box-shadow: var(--lg-rim), var(--lg-shadow);
+  box-shadow:
+    var(--lg-rim),
+    0 28px 56px -32px rgba(var(--shade-rgb), 0.45),
+    0 2px 8px -4px rgba(var(--shade-rgb), 0.1);
 }
 .hero__person b {
-  font-size: 16px;
+  font-size: clamp(16px, 1.3vw, 18px);
   font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   color: var(--ink);
   font-family: var(--wix);
 }
+/* маркер перед именем — в цвет подчёркиваний */
+.hero__person b::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--hp-line);
+  vertical-align: 0.2em;
+}
+
+/* --- Карточка .hero__person: появление по мотивам hero-карточки Ellis ---
+   Карточка всплывает (opacity + 18px) → слова имени выезжают из маски
+   снизу → строки описания поднимаются по очереди (12px, шаг 0.08s) →
+   под каждой строкой прорисовывается красная линия (через 0.4s после
+   появления строки).
+   Разбивку на слова, строки и линии делает assets/hero-person.js: линии —
+   отдельный слой поверх карточки, их размеры берутся из фактической
+   раскладки текста и пересчитываются при ресайзе. Без JS работает
+   обычный text-decoration. Анимируются только transform / opacity —
+   вёрстка и высота карточки не меняются. */
+.hero__person {
+  --hp-out3: cubic-bezier(0.215, 0.61, 0.355, 1); /* power3.out */
+  --hp-out4: cubic-bezier(0.165, 0.84, 0.44, 1); /* power4.out */
+  --hp-draw: cubic-bezier(0.22, 1, 0.36, 1);
+  --hp-line: #d94436; /* ярче --alert (#a2453d), тот же тон */
+  --hp-line-w: 2px; /* толщина */
+  --hp-line-gap: 1px; /* отступ от нижней кромки строки */
+  position: relative;
+  animation: hp-card 0.5s var(--hp-out3) 0.15s both;
+}
+/* запасной вариант без JS */
+.hero__person > :not(b):not(strong) {
+  text-decoration: underline var(--hp-line-w) var(--hp-line);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.3em;
+}
+.hero__person.hp-js > :not(b):not(strong) {
+  text-decoration: none;
+}
+.hp-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hp-lines i {
+  position: absolute;
+  height: var(--hp-line-w);
+  background: var(--hp-line);
+  transform-origin: 0 50%;
+}
+.hp-anim .hp-lines i {
+  animation: hp-draw 0.5s var(--hp-draw) var(--d) both;
+}
+.hp-measure .hp-word {
+  transform: none !important;
+}
+.hp-anim .hp-word,
+.hp-anim .hp-mask,
+.hp-anim .hp-mask > span {
+  display: inline-block;
+}
+.hp-anim .hp-word {
+  animation: hp-rise 0.5s var(--hp-out3) var(--d) both;
+}
+.hp-anim .hp-mask {
+  /* маска только снизу: сверху и по бокам запас под выносные элементы */
+  clip-path: inset(-0.5em -0.5em 0 -0.5em);
+}
+.hp-anim .hp-mask > span {
+  animation: hp-mask 0.55s var(--hp-out4) var(--d) both;
+}
+.hp-anim b::before {
+  animation: hp-dot 0.44s var(--hp-out3) 0.7s both;
+}
+@keyframes hp-dot {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+@keyframes hp-card {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes hp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes hp-mask {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes hp-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__person,
+  .hero__person *,
+  .hero__person b::before {
+    animation: none !important;
+  }
+}
+
 .dir__code small {
   font-size: 0.42em;
   letter-spacing: 0;
@@ -1845,7 +2128,11 @@ body {
   .hero {
     padding-top: 88px;
     overflow: hidden;
-    padding-bottom: 170px;
+    padding-bottom: 50px;
+  }
+
+  .hero__person {
+    margin: 50px 0 90px 0;
   }
 }
 
@@ -1962,7 +2249,7 @@ body {
   gap: 6.3cqw;
   padding: 2.2cqw;
   background: #fff;
-  box-shadow: 0 2.4cqw 5cqw -3cqw rgba(19, 52, 45, 0.25);
+  box-shadow: 0 2.4cqw 5cqw -3cqw rgba(var(--shade-rgb), 0.25);
 }
 .radar-card:hover .rd-sheet--3 {
   transform: translateY(-1.4cqw);
@@ -1995,7 +2282,7 @@ body {
 .is-deck .rd-sheet[data-pos="0"] {
   z-index: 4;
   background: #fff;
-  box-shadow: 0 2.4cqw 5cqw -3cqw rgba(19, 52, 45, 0.25);
+  box-shadow: 0 2.4cqw 5cqw -3cqw rgba(var(--shade-rgb), 0.25);
 }
 .is-deck .rd-sheet[data-pos="1"] {
   z-index: 3;
@@ -2140,7 +2427,7 @@ body {
   white-space: nowrap;
 }
 .rd-info__rows .is-alert {
-  color: var(--accent);
+  color: var(--alert);
   font-weight: 600;
 }
 .rd-ping {
@@ -2151,8 +2438,8 @@ body {
   margin-top: auto;
   padding: 1cqw 1.8cqw;
   border-radius: 999px;
-  background: var(--accent-tint);
-  color: var(--accent);
+  background: var(--alert-tint);
+  color: var(--alert);
   font-size: 1.8cqw;
   font-weight: 500;
   white-space: nowrap;
@@ -2247,7 +2534,7 @@ body {
   border-radius: 50%;
   background: var(--accent-tint);
   color: var(--accent);
-  box-shadow: inset 0 0 0 1px rgba(69, 115, 104, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.14);
   transition:
     background 0.3s var(--ease),
     color 0.3s var(--ease),
@@ -2289,5 +2576,228 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .channel__badge {
     transition: none;
+  }
+}
+
+/* Форма «Задать вопрос» после направлений: тот же компонент .lead */
+.ask {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 24px;
+  align-items: start;
+  padding-bottom: var(--section-y);
+}
+.ask__intro {
+  grid-column: 1 / 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+.ask__note {
+  max-width: 26em;
+  color: var(--ink-2);
+}
+@media (max-width: 1080px) {
+  .ask__intro {
+    grid-column: 1 / 13;
+  }
+  .ask .lead {
+    margin-top: 32px;
+  }
+}
+
+/* Футер, колонка «Связь»: значки как в .channels, только меньше */
+.footer__social {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 12px;
+}
+.footer__cols .channel__badge {
+  width: 30px;
+  height: 30px;
+}
+.footer__cols .channel__icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Мобильное меню сверху: без стекла и фона. Нижний таббар не меняется */
+.lg-nav__toggle {
+  display: none;
+}
+@media (max-width: 760px) {
+  /* шапка без плашки: только логотип и бургер.
+     Не закреплена: стоит вверху страницы и уезжает вместе с ней при скролле */
+  html .lg-nav.lg {
+    position: absolute;
+    right: 14px;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 12px;
+    padding: 0 6px 0 22px;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    pointer-events: none;
+  }
+  .lg-refract .lg-nav.lg {
+    backdrop-filter: none;
+  }
+  .lg-nav.lg::before,
+  .lg-nav.lg::after,
+  .lg-nav .lg-lens {
+    display: none;
+  }
+  .lg-nav__brand,
+  .lg-nav__toggle {
+    pointer-events: auto;
+  }
+
+  /* бургер: три тонкие линии разной длины, без контейнера */
+  .lg-nav__toggle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lg-nav__toggle:focus-visible {
+    outline: 1.5px solid var(--accent);
+    outline-offset: -4px;
+    border-radius: 50%;
+  }
+  .lg-nav__toggle span {
+    position: relative;
+    width: 24px;
+    height: 14px;
+    /* средняя линия, короткая, прижата влево */
+    background: linear-gradient(currentColor, currentColor) left center / 13px
+      1.4px no-repeat;
+    transition: background-size 0.3s var(--ease);
+  }
+  .lg-nav__toggle span::before,
+  .lg-nav__toggle span::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    height: 1.4px;
+    border-radius: 1px;
+    background: currentColor;
+    transition:
+      top 0.3s var(--ease),
+      left 0.3s var(--ease),
+      width 0.3s var(--ease),
+      transform 0.4s var(--ease) 0.08s;
+  }
+  /* верхняя — во всю ширину, нижняя — короче и прижата вправо */
+  .lg-nav__toggle span::before {
+    left: 0;
+    width: 24px;
+  }
+  .lg-nav__toggle span::after {
+    top: 12.6px;
+    left: 8px;
+    width: 16px;
+  }
+  .nav-open .lg-nav__toggle span {
+    background-size: 0 1.4px;
+  }
+  .nav-open .lg-nav__toggle span::before,
+  .nav-open .lg-nav__toggle span::after {
+    top: 6.3px;
+    left: 2px;
+    width: 20px;
+  }
+  .nav-open .lg-nav__toggle span::before {
+    transform: rotate(45deg);
+  }
+  .nav-open .lg-nav__toggle span::after {
+    transform: rotate(-45deg);
+  }
+
+  /* открытое меню: сплошной фон страницы на весь экран, без эффектов */
+  html.nav-open .lg-nav.lg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: auto;
+    overflow: hidden auto;
+    padding: 18px 20px 120px 36px;
+    border-radius: 0;
+    background: var(--page);
+    pointer-events: auto;
+  }
+  .nav-open .lg-nav__brand {
+    align-self: center;
+  }
+  .nav-open .lg-nav__links,
+  .nav-open .lg-nav__cta {
+    order: 1;
+    flex-basis: calc(100% - 16px);
+    margin-right: 16px;
+    animation: lg-menu-in 0.35s var(--ease) both;
+  }
+  .nav-open .lg-nav__links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 40px 0 0;
+  }
+  .nav-open .lg-nav__links a {
+    padding: 8px 0;
+    border-radius: 0;
+    font-family: var(--wix);
+    font-size: 30px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .nav-open .lg-nav__links a.is-active {
+    color: var(--accent);
+  }
+  /* «Связаться» — простая тёмная кнопка без стекла */
+  .nav-open .lg-nav__cta {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+    padding: 16px 24px;
+    font-size: 15px;
+    background: var(--ink);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .nav-open .lg-nav__cta::before,
+  .nav-open .lg-nav__cta::after {
+    display: none;
+  }
+}
+@keyframes lg-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-nav__toggle span,
+  .lg-nav__toggle span::before,
+  .lg-nav__toggle span::after {
+    transition: none;
+  }
+  .nav-open .lg-nav__links,
+  .nav-open .lg-nav__cta {
+    animation: none;
   }
 }
