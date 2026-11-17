@@ -1,5 +1,3 @@
-// Чек-лист в блоке «Подход»: галочки прорисовываются по очереди, в бесконечном цикле.
-// Старт — при первом появлении на экране; вне экрана анимация ставится на паузу.
 (() => {
   const sheet = document.querySelector('[data-checklist]');
   if (!sheet || !('IntersectionObserver' in window)) return;

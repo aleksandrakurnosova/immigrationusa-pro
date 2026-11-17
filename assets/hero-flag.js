@@ -2,7 +2,6 @@
   const video = document.querySelector("[data-hero-flag]");
   if (!video) return;
 
-  // Save-Data и «уменьшить движение» — остаётся только постер, ролик не грузим
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const saveData = navigator.connection && navigator.connection.saveData;
   let started = false;
@@ -20,7 +19,6 @@
       video.src = video.dataset.src;
       video.load();
     }
-    // iOS в режиме энергосбережения запрещает автозапуск — тогда виден постер
     const p = video.play();
     if (p) p.catch(() => {});
   }
@@ -32,7 +30,6 @@
   document.addEventListener("visibilitychange", sync);
   if (reduce.addEventListener) reduce.addEventListener("change", sync);
 
-  // ролик не конкурирует с критичными ресурсами: старт после load
   function start() {
     started = true;
     sync();

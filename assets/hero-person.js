@@ -1,21 +1,14 @@
-// Hero: последовательное появление карточки .hero__person (по мотивам Ellis).
-// Имя (<b>) — слова выезжают из маски; остальной текст — слова поднимаются
-// построчно, под каждой строкой прорисовывается линия. Строки берутся из
-// фактической раскладки, поэтому текст из CMS может быть любой длины,
-// а линии пересчитываются при ресайзе. По окончании разметка текста
-// возвращается к исходной — для скринридеров и копирования ничего не меняется.
 (() => {
   const root = document.querySelector('.hero__person');
   if (!root) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Секунды от загрузки; карточка стартует в CSS с задержкой 0.15s.
   const NAME_AT = 0.25, NAME_STEP = 0.055, NAME_DUR = 0.55;
   const LINES_AT = 0.35, LINE_STEP = 0.08, LINE_DUR = 0.5;
   const DRAW_LAG = 0.4, DRAW_DUR = 0.5;
 
   const original = root.innerHTML;
-  const WORD = /[^ \t\n\r\f]+/g; // &nbsp; не разрывает слово
+  const WORD = /[^ \t\n\r\f]+/g;
   const isName = (el) => el.tagName === 'B' || el.tagName === 'STRONG';
   const layer = document.createElement('span');
   layer.className = 'hp-lines';
@@ -23,9 +16,6 @@
   const textEls = () =>
     [...root.children].filter((el) => !isName(el) && el !== layer);
 
-  // Строки текста: объединяем прямоугольники слов с общей средней линией.
-  // На время замера сдвиги слов отключаются (!important перекрывает
-  // анимацию, не перезапуская её; кадр между add и remove не рисуется).
   function measureLines() {
     root.classList.add('hp-measure');
     const base = root.getBoundingClientRect();
@@ -63,8 +53,6 @@
       }));
   }
 
-  // Во время анимации задержка линии отсчитывается от её старта, поэтому
-  // пересчёт (догрузка шрифта, поворот экрана) не перезапускает прорисовку.
   let startedAt = 0;
   const lineDelay = (i) => LINES_AT + i * LINE_STEP + DRAW_LAG;
 
@@ -140,7 +128,6 @@
 
     nameWords.forEach((w, i) => delay(w, NAME_AT + i * NAME_STEP, NAME_DUR));
 
-    // Номер строки — по вертикальной позиции слова (до запуска анимации).
     let line = -1, lastTop = -Infinity;
     for (const w of textWords) {
       const top = w.getBoundingClientRect().top;
@@ -148,7 +135,6 @@
       delay(w, LINES_AT + line * LINE_STEP, LINE_DUR);
     }
 
-    // Линия строки — через DRAW_LAG после появления этой строки.
     startedAt = performance.now();
     [...layer.children].forEach((el, i) => delay(el, lineDelay(i), DRAW_DUR));
 

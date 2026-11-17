@@ -1,32 +1,5 @@
-/* ==========================================================================
-   ПАЛИТРА «Патина» (предыдущая, до 2026-11-09): шалфейно-зелёный акцент
-   + песочно-персиковые пятна. Чтобы восстановить — раскомментировать
-   значения ниже и заменить ими соответствующие токены в :root.
 
-  --cool: #f7fdfd;
-  --accent: #457368;
-  --accent-soft: #a9cfc3;
-  --accent-tint: #e4f1ec;
-  --accent-rgb: 69, 115, 104;
-  --accent-soft-rgb: 169, 207, 195;
-  --alert: #9b3f32;
-  --alert-tint: #f6e7e3;          (не было, ошибки красились #9b3f32)
-  --is-alert / .rd-ping:          использовали --accent / --accent-tint
-  --ink-deep: #141e1d;
-  --rule: #9aa4a1;
-  --page: #f3f8f6;
-  --page-mid: #eef6f2;
-  --shade-rgb: 19, 52, 45;
-  --dark-glass-rgb: 20, 32, 29;
-  --blob-1-rgb: 178, 222, 207;
-  --blob-2-rgb: 150, 200, 184;
-  --blob-warm-rgb: 240, 214, 190;
-  --rim-warm-rgb: 240, 206, 184;
-  meta theme-color: #F7FDFD
-   ========================================================================== */
 
-/* ПАЛИТРА «Небо» (текущая): небесно-голубой — основной акцент,
-   приглушённый красный — внимание, ошибки, срочные напоминания. */
 :root {
   --white: #ffffff;
   --cool: #f6fafd;
@@ -43,20 +16,16 @@
   --stone: #7b7b7b;
   --rule: #9ea9b4;
   --line: rgba(13, 12, 12, 0.1);
-
   --accent: #3b6e96;
   --accent-soft: #b9d6ec;
   --accent-tint: #e7f1f9;
   --accent-rgb: 59, 110, 150;
   --accent-soft-rgb: 185, 214, 236;
-  /* глубокий тёмно-синий: акцентные слова в заголовках .h2 */
   --navy: #1d3a5c;
-
   --alert: #a2453d;
   --alert-soft: #e9c3bd;
   --alert-tint: #f7e9e6;
   --alert-rgb: 162, 69, 61;
-
   --page: #f3f7fb;
   --page-mid: #edf3f9;
   --shade-rgb: 18, 38, 58;
@@ -65,14 +34,12 @@
   --blob-2-rgb: 160, 196, 226;
   --blob-warm-rgb: 240, 214, 208;
   --rim-warm-rgb: 236, 200, 194;
-
   --on-dark: #ffffff;
   --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --wix: var(--sans);
   --gutter: clamp(20px, 4vw, 56px);
   --max: 1440px;
-
   --section-y: clamp(56px, 7vw, 104px);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -273,7 +240,7 @@ ol {
     transform: translateY(18px);
   }
 }
-/* без isolation: флаг (z-index: -1) смешивается с фоном страницы .lg-backdrop */
+
 .hero {
   --hero-indent: 41.333%;
 }
@@ -283,16 +250,10 @@ ol {
   top: 96px;
   left: -5%;
   width: 54%;
-  /* высота из атрибутов width/height ролика — без скачков вёрстки */
   height: auto;
   pointer-events: none;
-  /* фон ролика выровнен в белый: multiply растворяет его в фоне страницы */
   mix-blend-mode: multiply;
-  /* пастель: ~25% белого (contrast k + brightness 2/(1+k) держат белый
-     ровно 255, иначе multiply покажет серый прямоугольник), затем
-     saturate > 1 возвращает цвет, чтобы оттенки не уходили в серое */
   filter: contrast(0.5) brightness(1.333) saturate(1.4);
-  /* сверху прячем навершие флагштока: камера в ролике чуть качается по вертикали */
   -webkit-mask-image: linear-gradient(
     180deg,
     transparent,
@@ -334,7 +295,6 @@ ol {
   .hero__flag {
     width: 104%;
     left: -6%;
-    /* полотно на 130px ниже верха блока */
     top: calc(40% + 104px);
     opacity: 0.92;
   }
@@ -346,9 +306,7 @@ ol {
   padding-top: 14px;
   margin-bottom: clamp(36px, 6vh, 72px);
 }
-/* Заголовок из двух смысловых частей, без декора: главная мысль — крупно,
-   уточнение («как» и «для кого») — мельче, курсивом, приглушённым цветом.
-   Паузу между частями задаёт gap, переносы естественные (text-wrap: balance). */
+
 .hero__title {
   display: flex;
   flex-direction: column;
@@ -555,7 +513,6 @@ ol {
   position: relative;
 }
 .vd__row svg {
-  /* галочка крупнее квадрата: хвост уходит вверх-вправо за рамку */
   position: absolute;
   left: -3px;
   top: -9px;
@@ -572,10 +529,7 @@ ol {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
 }
-/* Анимация: checklist.js ставит is-pending до появления, is-play — при входе в экран,
-   is-paused — когда лист ушёл с экрана. Цикл бесконечный: галочки прорисовываются
-   по очереди, держатся, по очереди стираются, пауза — и заново.
-   Без JS и при reduced-motion — сразу финальное состояние (все отмечены). */
+
 .vd__sheet--1.is-pending .vd__row,
 .vd__sheet--1.is-play .vd__row {
   color: var(--muted);
@@ -604,8 +558,7 @@ ol {
 .vd__row:nth-child(4) {
   --i: 3;
 }
-/* 7s: 0–8% рисуется, до 55% держится, 55–62% стирается, дальше пусто
-   (≈1.6s все отмечены, ≈1s все пустые перед новым кругом) */
+
 @keyframes vd-draw {
   0% {
     stroke-dashoffset: 1;
@@ -637,6 +590,15 @@ ol {
   .vd__sheet--1 .vd__row,
   .vd__sheet--1 path {
     animation: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .vd__sheet--2,
+  .vd__sheet--3 {
+    top: 0;
+    bottom: 0;
+    aspect-ratio: auto;
   }
 }
 
@@ -1324,7 +1286,6 @@ ol {
   );
   --lg-blur: 10px;
   --lg-sat: 200%;
-
   --lg-rim:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
     inset 0 -1px 0 rgba(255, 255, 255, 0.45),
@@ -1877,8 +1838,6 @@ body {
   font-size: clamp(14px, 1.05vw, 15px);
   line-height: 1.6;
   color: var(--muted);
-
-  /* стекло плотнее, чем базовое --lg-fill: карточка читается на любом фоне */
   background: var(--lg-fill), rgba(255, 255, 255, 0.42);
   border-radius: clamp(22px, 2vw, 26px);
   padding: clamp(20px, 2.2vw, 28px) clamp(22px, 2.6vw, 32px);
@@ -1899,7 +1858,7 @@ body {
   color: var(--ink);
   font-family: var(--wix);
 }
-/* маркер перед именем — в цвет подчёркиваний */
+
 .hero__person b::before {
   content: "";
   display: inline-block;
@@ -1911,27 +1870,17 @@ body {
   vertical-align: 0.2em;
 }
 
-/* --- Карточка .hero__person: появление по мотивам hero-карточки Ellis ---
-   Карточка всплывает (opacity + 18px) → слова имени выезжают из маски
-   снизу → строки описания поднимаются по очереди (12px, шаг 0.08s) →
-   под каждой строкой прорисовывается красная линия (через 0.4s после
-   появления строки).
-   Разбивку на слова, строки и линии делает assets/hero-person.js: линии —
-   отдельный слой поверх карточки, их размеры берутся из фактической
-   раскладки текста и пересчитываются при ресайзе. Без JS работает
-   обычный text-decoration. Анимируются только transform / opacity —
-   вёрстка и высота карточки не меняются. */
 .hero__person {
-  --hp-out3: cubic-bezier(0.215, 0.61, 0.355, 1); /* power3.out */
-  --hp-out4: cubic-bezier(0.165, 0.84, 0.44, 1); /* power4.out */
+  --hp-out3: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --hp-out4: cubic-bezier(0.165, 0.84, 0.44, 1);
   --hp-draw: cubic-bezier(0.22, 1, 0.36, 1);
-  --hp-line: #d94436; /* ярче --alert (#a2453d), тот же тон */
-  --hp-line-w: 2px; /* толщина */
-  --hp-line-gap: 1px; /* отступ от нижней кромки строки */
+  --hp-line: #d94436;
+  --hp-line-w: 2px;
+  --hp-line-gap: 1px;
   position: relative;
   animation: hp-card 0.5s var(--hp-out3) 0.15s both;
 }
-/* запасной вариант без JS */
+
 .hero__person > :not(b):not(strong) {
   text-decoration: underline var(--hp-line-w) var(--hp-line);
   text-decoration-skip-ink: none;
@@ -1966,7 +1915,6 @@ body {
   animation: hp-rise 0.5s var(--hp-out3) var(--d) both;
 }
 .hp-anim .hp-mask {
-  /* маска только снизу: сверху и по бокам запас под выносные элементы */
   clip-path: inset(-0.5em -0.5em 0 -0.5em);
 }
 .hp-anim .hp-mask > span {
@@ -2579,7 +2527,6 @@ body {
   }
 }
 
-/* Форма «Задать вопрос» после направлений: тот же компонент .lead */
 .ask {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -2607,7 +2554,6 @@ body {
   }
 }
 
-/* Футер, колонка «Связь»: значки как в .channels, только меньше */
 .footer__social {
   display: inline-flex;
   align-items: center;
@@ -2623,13 +2569,10 @@ body {
   height: 15px;
 }
 
-/* Мобильное меню сверху: без стекла и фона. Нижний таббар не меняется */
 .lg-nav__toggle {
   display: none;
 }
 @media (max-width: 760px) {
-  /* шапка без плашки: только логотип и бургер.
-     Не закреплена: стоит вверху страницы и уезжает вместе с ней при скролле */
   html .lg-nav.lg {
     position: absolute;
     right: 14px;
@@ -2656,7 +2599,6 @@ body {
     pointer-events: auto;
   }
 
-  /* бургер: три тонкие линии разной длины, без контейнера */
   .lg-nav__toggle {
     display: grid;
     place-items: center;
@@ -2680,7 +2622,6 @@ body {
     position: relative;
     width: 24px;
     height: 14px;
-    /* средняя линия, короткая, прижата влево */
     background: linear-gradient(currentColor, currentColor) left center / 13px
       1.4px no-repeat;
     transition: background-size 0.3s var(--ease);
@@ -2699,7 +2640,7 @@ body {
       width 0.3s var(--ease),
       transform 0.4s var(--ease) 0.08s;
   }
-  /* верхняя — во всю ширину, нижняя — короче и прижата вправо */
+
   .lg-nav__toggle span::before {
     left: 0;
     width: 24px;
@@ -2725,7 +2666,6 @@ body {
     transform: rotate(-45deg);
   }
 
-  /* открытое меню: сплошной фон страницы на весь экран, без эффектов */
   html.nav-open .lg-nav.lg {
     position: fixed;
     top: 0;
@@ -2767,7 +2707,7 @@ body {
   .nav-open .lg-nav__links a.is-active {
     color: var(--accent);
   }
-  /* «Связаться» — простая тёмная кнопка без стекла */
+
   .nav-open .lg-nav__cta {
     display: flex;
     justify-content: center;
