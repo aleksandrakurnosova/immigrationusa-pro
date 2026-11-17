@@ -293,8 +293,8 @@ ol {
     --hero-indent: 0;
   }
   .hero__flag {
-    width: 104%;
-    left: -6%;
+    width: 110%;
+    left: -10%;
     top: calc(40% + 104px);
     opacity: 0.92;
   }
@@ -1284,7 +1284,7 @@ ol {
     rgba(255, 255, 255, 0.05) 45%,
     rgba(255, 255, 255, 0.14)
   );
-  --lg-blur: 10px;
+  --lg-blur: 40px;
   --lg-sat: 200%;
   --lg-rim:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
