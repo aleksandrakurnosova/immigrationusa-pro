@@ -1,6 +1,4 @@
-(() => {
-  const root = document.querySelector('.hero__person');
-  if (!root) return;
+document.querySelectorAll('.hero__person').forEach((root) => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const START = parseFloat(getComputedStyle(root).getPropertyValue('--hp-delay')) || 0;
@@ -157,4 +155,4 @@
       drawLines();
     }, (end + 0.15) * 1000);
   }
-})();
+});

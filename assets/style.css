@@ -415,7 +415,7 @@ ol {
     rgba(255, 255, 255, 0.3)
   );
 }
-.lg-refract :is(.lg-nav, .lg-fab, .btn.lg) {
+.lg-refract :is(.lg-fab, .btn.lg) {
   backdrop-filter: url(#lg-refract) blur(var(--lg-blur)) saturate(var(--lg-sat))
     brightness(1.04);
 }
@@ -445,6 +445,7 @@ ol {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.04);
 }
 .lg-nav__brand {
   display: inline-flex;
@@ -741,6 +742,32 @@ ol {
 .hero__person.hp-js > :not(b):not(strong) {
   text-decoration: none;
 }
+/* HP-DEMO: временное сравнение акцентов, удалить после выбора цвета */
+.hp-demo {
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 44px 20px;
+  margin: 72px 0 40px;
+}
+.hp-demo .hero__person {
+  margin: 0;
+}
+.hp-demo .hero__person::after {
+  content: attr(data-hp-name);
+  position: absolute;
+  left: 4px;
+  bottom: calc(100% + 10px);
+  font:
+    500 11px/1 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hp-line);
+}
+/* /HP-DEMO */
 .hp-lines {
   position: absolute;
   inset: 0;
