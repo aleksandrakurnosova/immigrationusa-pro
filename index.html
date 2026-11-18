@@ -49,6 +49,10 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23457368%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Georgia,serif%27 font-size=%2717%27 fill=%27%23fff%27 text-anchor=%27middle%27%3EK%3C/text%3E%3C/svg%3E"
     />
+    <script>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+        document.documentElement.classList.add("hero-intro");
+    </script>
     <link rel="stylesheet" href="/assets/style.css" />
   </head>
   <body>
@@ -100,23 +104,24 @@
         <span class="wordmark__a">Ksusha</span
         ><span class="wordmark__b">California</span>
       </a>
-      <nav
-        class="lg-nav__links"
-        id="site-menu"
-        aria-label="Основная навигация"
-        data-lg-tabs
-        data-nav-menu
-      >
-        <span class="lg-lens" aria-hidden="true"></span>
-        <a href="#top">Главная</a>
-        <a href="#directions">Направления</a>
-        <a href="#about">Обо мне</a>
-        <a href="#approach">Реализация</a>
-        <a href="#reels">Reels</a>
-        <a href="#contact">Контакты</a>
-      </nav>
+      <div class="lg-nav__panel" id="site-menu">
+        <nav
+          class="lg-nav__links"
+          aria-label="Основная навигация"
+          data-lg-tabs
+          data-nav-menu
+        >
+          <span class="lg-lens" aria-hidden="true"></span>
+          <a href="#top">Главная</a>
+          <a href="#directions">Направления</a>
+          <a href="#about">Обо мне</a>
+          <a href="#approach">Реализация</a>
+          <a href="#reels">Reels</a>
+          <a href="#contact">Контакты</a>
+        </nav>
 
-      <a class="lg-nav__cta lg lg--dark" href="#contact">Связаться</a>
+        <a class="lg-nav__cta lg lg--dark" href="#contact">Связаться</a>
+      </div>
       <button
         class="lg-nav__toggle"
         type="button"
@@ -1012,6 +1017,7 @@
     <script src="/shared/site.js" defer></script>
     <script src="/shared/reels.js" defer></script>
     <script src="/shared/form.js" defer></script>
+    <script src="/assets/hero-intro.js" defer></script>
     <script src="/assets/hero-person.js" defer></script>
     <script src="/assets/liquid-glass.js" defer></script>
     <script src="/assets/hero-flag.js" defer></script>

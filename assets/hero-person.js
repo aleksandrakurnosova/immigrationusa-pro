@@ -3,8 +3,9 @@
   if (!root) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const NAME_AT = 0.25, NAME_STEP = 0.055, NAME_DUR = 0.55;
-  const LINES_AT = 0.35, LINE_STEP = 0.08, LINE_DUR = 0.5;
+  const START = parseFloat(getComputedStyle(root).getPropertyValue('--hp-delay')) || 0;
+  const NAME_AT = START + 0.1, NAME_STEP = 0.055, NAME_DUR = 0.55;
+  const LINES_AT = START + 0.2, LINE_STEP = 0.08, LINE_DUR = 0.5;
   const DRAW_LAG = 0.4, DRAW_DUR = 0.5;
 
   const original = root.innerHTML;
@@ -77,7 +78,14 @@
   root.append(layer);
   drawLines();
 
-  if (!reduce) animate();
+  if (!reduce) {
+    const hero = root.closest('.hero');
+    const gated =
+      document.documentElement.classList.contains('hero-intro') &&
+      hero && !hero.classList.contains('is-in');
+    if (gated) document.addEventListener('hero:start', animate, { once: true });
+    else animate();
+  }
 
   new ResizeObserver(redraw).observe(root);
   if (document.fonts) document.fonts.ready.then(redraw);

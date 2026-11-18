@@ -35,21 +35,31 @@
     lens: nav.querySelector('.lg-lens'),
     links: [...nav.querySelectorAll('a[href^="#"]')],
     active: null,
+    shown: undefined,
+    hovered: false,
   }));
 
-  function place(group, link) {
+  function place(group, link, force) {
     const { lens } = group;
     if (!lens) return;
+    if (link === group.shown && !force) return;
+    const wasHidden = !group.shown;
+    group.shown = link;
     if (!link) {
       lens.style.opacity = '0';
       group.links.forEach((a) => a.classList.remove('is-active'));
       return;
     }
+    if (wasHidden) lens.style.transition = 'opacity 0.28s ease';
     lens.style.opacity = '1';
     lens.style.width = `${link.offsetWidth}px`;
     lens.style.height = `${link.offsetHeight}px`;
     lens.style.transform = `translate(${link.offsetLeft}px, ${link.offsetTop}px)`;
     group.links.forEach((a) => a.classList.toggle('is-active', a === link));
+    if (wasHidden) {
+      void lens.offsetWidth;
+      lens.style.transition = '';
+    }
   }
 
   groups.forEach((group) => {
@@ -57,7 +67,13 @@
       a.addEventListener('pointerenter', () => place(group, a));
       a.addEventListener('focus', () => place(group, a));
     });
-    group.nav.addEventListener('pointerleave', () => place(group, group.active));
+    group.nav.addEventListener('pointerenter', (e) => {
+      group.hovered = e.pointerType === 'mouse';
+    });
+    group.nav.addEventListener('pointerleave', () => {
+      group.hovered = false;
+      place(group, group.active);
+    });
   });
 
   const ids = ['top', 'directions', 'about', 'approach', 'reels', 'contact'];
@@ -71,7 +87,7 @@
         const id = best && best[1] > 0 ? best[0] : null;
         groups.forEach((group) => {
           group.active = id ? group.links.find((a) => a.getAttribute('href') === `#${id}`) : null;
-          if (!group.nav.matches(':hover')) place(group, group.active);
+          if (!group.hovered) place(group, group.active);
         });
       },
       { threshold: [0, 0.15, 0.3, 0.5], rootMargin: '-20% 0px -35% 0px' }
@@ -79,5 +95,5 @@
     sections.forEach((s) => io.observe(s));
   }
 
-  window.addEventListener('resize', () => groups.forEach((g) => place(g, g.active)));
+  window.addEventListener('resize', () => groups.forEach((g) => place(g, g.active, true)));
 })();

@@ -350,6 +350,7 @@ ol {
     );
   opacity: 0.6;
   transition: opacity 0.4s;
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.04);
 }
 .lg.is-lit::before {
   opacity: 1;
@@ -414,7 +415,7 @@ ol {
     rgba(255, 255, 255, 0.3)
   );
 }
-.lg-refract :is(.lg-nav, .lg-tabbar, .lg-fab, .btn.lg) {
+.lg-refract :is(.lg-nav, .lg-fab, .btn.lg) {
   backdrop-filter: url(#lg-refract) blur(var(--lg-blur)) saturate(var(--lg-sat))
     brightness(1.04);
 }
@@ -453,6 +454,9 @@ ol {
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
+}
+.lg-nav__panel {
+  display: contents;
 }
 .lg-nav__links {
   position: relative;
@@ -493,6 +497,12 @@ ol {
   border-radius: 999px;
   opacity: 0;
   pointer-events: none;
+  will-change: transform;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.6),
@@ -511,12 +521,6 @@ ol {
 .lg-fab {
   display: none;
 }
-@keyframes lg-menu-in {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-}
 
 .hero {
   --hero-indent: 41.333%;
@@ -525,24 +529,79 @@ ol {
   position: relative;
   overflow-x: clip;
 }
-.hero__meta,
-.hero__title,
-.hero__lead,
-.hero__actions {
-  animation: hero-in 0.9s var(--ease) both;
+.hero {
+  --hero-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --hero-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
-.hero__title {
-  animation-delay: 0.05s;
+.hero-intro
+  .hero:not(.is-in)
+  :is(
+    .hero__flag,
+    .hero__meta,
+    .hero__title,
+    .hero__lead,
+    .hero__person,
+    .hero__actions
+  ) {
+  animation: hero-failsafe 0.6s ease 2.5s both;
 }
-.hero__lead {
-  animation-delay: 0.1s;
-}
-.hero__actions {
-  animation-delay: 0.2s;
-}
-@keyframes hero-in {
+@keyframes hero-failsafe {
   from {
-    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+.hero__title-main.ht-split {
+  display: flex;
+  flex-direction: column;
+}
+.ht-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.1em 0.08em 0.2em;
+  margin: -0.1em -0.08em -0.2em;
+}
+.ht-line__in {
+  display: block;
+  white-space: nowrap;
+}
+.hero-intro .hero.is-in .ht-line__in {
+  animation: hero-line 1.15s var(--hero-expo) var(--d, 0s) both;
+}
+@keyframes hero-line {
+  from {
+    transform: translate3d(0, 125%, 0);
+  }
+}
+.hero-intro .hero.is-in .hero__flag {
+  animation: hero-flag-in 1.8s var(--hero-quint) both;
+}
+@keyframes hero-flag-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+.hero-intro .hero.is-in .hero__meta::before {
+  animation: hero-rule 1.2s var(--hero-expo) both;
+}
+@keyframes hero-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+.hero-intro .hero.is-in .hero__meta .label {
+  animation: hero-rise 0.9s var(--hero-quint) 0.1s both;
+}
+.hero-intro .hero.is-in .hero__lead {
+  animation: hero-rise 1s var(--hero-quint) 0.45s both;
+}
+.hero-intro .hero.is-in .hero__actions {
+  animation: hero-rise 1s var(--hero-quint) 0.65s both;
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
   }
 }
 .hero__flag {
@@ -569,12 +628,6 @@ ol {
     #000 84%,
     transparent
   );
-  animation: hero-flag-in 1.6s var(--ease) both;
-}
-@keyframes hero-flag-in {
-  from {
-    opacity: 0;
-  }
 }
 .hero__meta,
 .hero__title,
@@ -582,11 +635,21 @@ ol {
   margin-left: var(--hero-indent);
 }
 .hero__meta {
+  position: relative;
   display: flex;
   justify-content: space-between;
-  border-top: 1px solid var(--rule);
   padding-top: 14px;
   margin-bottom: clamp(36px, 6vh, 72px);
+}
+.hero__meta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--rule);
+  transform-origin: 0 50%;
 }
 .hero__title {
   display: flex;
@@ -629,6 +692,7 @@ ol {
   --hp-line: var(--red);
   --hp-line-w: 2px;
   --hp-line-gap: 1px;
+  --hp-delay: 0.55s;
   position: relative;
   max-width: 30em;
   display: flex;
@@ -649,7 +713,7 @@ ol {
     var(--lg-rim),
     0 28px 56px -32px rgba(var(--shade-rgb), 0.45),
     0 2px 8px -4px rgba(var(--shade-rgb), 0.1);
-  animation: hp-card 0.5s var(--hp-out3) 0.15s both;
+  animation: hp-card 0.5s var(--hp-out3) var(--hp-delay) both;
 }
 .hero__person b {
   font-size: clamp(16px, 1.3vw, 18px);
@@ -709,7 +773,7 @@ ol {
   animation: hp-mask 0.55s var(--hp-out4) var(--d) both;
 }
 .hp-anim b::before {
-  animation: hp-dot 0.44s var(--hp-out3) 0.7s both;
+  animation: hp-dot 0.44s var(--hp-out3) calc(var(--hp-delay) + 0.55s) both;
 }
 @keyframes hp-dot {
   from {
@@ -2130,12 +2194,8 @@ ol {
     left: 14px;
     transform: none;
     width: auto;
-    height: 52px;
+    height: 44px;
     padding: 0 22px;
-  }
-  .lg-nav__links,
-  .lg-nav__cta {
-    display: none;
   }
   .lg-tabbar {
     display: flex;
@@ -2149,6 +2209,8 @@ ol {
     border-radius: 999px;
     align-items: stretch;
     justify-content: space-between;
+    backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat))
+      brightness(1.04);
   }
   .lg-tabbar a {
     position: relative;
@@ -2164,6 +2226,8 @@ ol {
     font-weight: 500;
     color: var(--ink-2);
     text-decoration: none;
+    transition: color 0.32s ease;
+    -webkit-tap-highlight-color: transparent;
   }
   .lg-tabbar a svg {
     width: 22px;
@@ -2192,8 +2256,6 @@ ol {
   html .lg-nav.lg {
     position: absolute;
     right: 14px;
-    flex-wrap: wrap;
-    align-content: flex-start;
     gap: 12px;
     padding: 0 4px 0 4px;
     background: none;
@@ -2264,52 +2326,61 @@ ol {
     left: 8px;
     width: 16px;
   }
-  .nav-open .lg-nav__toggle span {
+  .lg-nav__toggle[aria-expanded="true"] span {
     background-size: 0 1.4px;
   }
-  .nav-open .lg-nav__toggle span::before,
-  .nav-open .lg-nav__toggle span::after {
+  .lg-nav__toggle[aria-expanded="true"] span::before,
+  .lg-nav__toggle[aria-expanded="true"] span::after {
     top: 6.3px;
     left: 2px;
     width: 20px;
   }
-  .nav-open .lg-nav__toggle span::before {
+  .lg-nav__toggle[aria-expanded="true"] span::before {
     transform: rotate(45deg);
   }
-  .nav-open .lg-nav__toggle span::after {
+  .lg-nav__toggle[aria-expanded="true"] span::after {
     transform: rotate(-45deg);
   }
-  html.nav-open .lg-nav.lg {
+  html.nav-open {
+    overflow: hidden;
+  }
+  .lg-nav__panel {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: auto;
-    overflow: hidden auto;
-    padding: 18px 20px 120px 36px;
-    border-radius: 0;
-    background: var(--page);
-    pointer-events: auto;
-  }
-  .nav-open .lg-nav__brand {
-    align-self: center;
-  }
-  .nav-open .lg-nav__links,
-  .nav-open .lg-nav__cta {
-    order: 1;
-    flex-basis: calc(100% - 16px);
-    margin-right: 16px;
-    animation: lg-menu-in 0.35s var(--ease) both;
-  }
-  .nav-open .lg-nav__links {
+    inset: 0;
+    z-index: -1;
     display: flex;
+    flex-direction: column;
+    padding: 114px 36px 120px;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    background: var(--page);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s var(--ease),
+      visibility 0s linear 0.3s;
+  }
+  .nav-open .lg-nav__panel {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.35s var(--ease);
+  }
+  .lg-nav__panel > * {
+    transform: translateY(-6px);
+    transition: transform 0.3s var(--ease);
+  }
+  .nav-open .lg-nav__panel > * {
+    transform: none;
+    transition-duration: 0.35s;
+  }
+  .lg-nav__links {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
-    padding: 40px 0 0;
+    padding: 0;
   }
-  .nav-open .lg-nav__links a {
+  .lg-nav__links a {
     padding: 8px 0;
     border-radius: 0;
     font-family: var(--wix);
@@ -2317,10 +2388,10 @@ ol {
     letter-spacing: -0.02em;
     color: var(--ink);
   }
-  .nav-open .lg-nav__links a.is-active {
+  .lg-nav__links a.is-active {
     color: var(--accent);
   }
-  .nav-open .lg-nav__cta {
+  .lg-nav__panel .lg-nav__cta {
     display: flex;
     justify-content: center;
     margin-top: 32px;
@@ -2331,8 +2402,8 @@ ol {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .nav-open .lg-nav__cta::before,
-  .nav-open .lg-nav__cta::after {
+  .lg-nav__cta::before,
+  .lg-nav__cta::after {
     display: none;
   }
   html.nav-open .lg-tabbar.lg,
@@ -2589,8 +2660,8 @@ ol {
   .lg-nav__toggle span::after {
     transition: none;
   }
-  .nav-open .lg-nav__links,
-  .nav-open .lg-nav__cta {
-    animation: none;
+  .lg-nav__panel,
+  .lg-nav__panel > * {
+    transition: none !important;
   }
 }
