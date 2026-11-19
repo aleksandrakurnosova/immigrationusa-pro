@@ -1,36 +1,53 @@
 :root {
-  --white: #ffffff;
-  --cool: #f6fafd;
-  --warm: #f5f2ef;
-  --bg-2: var(--warm);
-  --ink: #0d0c0c;
-  --ink-2: #2b2724;
-  --ink-hover: #292524;
-  --ink-deep: #121a24;
-  --muted: #5a534e;
-  --rule: #9ea9b4;
-  --line: rgba(13, 12, 12, 0.1);
-  --accent: #3b6e96;
-  --accent-soft: #b9d6ec;
-  --accent-tint: #e7f1f9;
+  /* ── Поверхности ─────────────────────────────────────────── */
+  --bg: #f3f7fb; /* фон страницы */
+  --bg-top: #f6fafd; /* верх градиента подложки, theme-color */
+  --bg-mid: #edf3f9; /* середина градиента подложки */
+  --bg-warm: #f5f2ef; /* тёплые подложки: скелетоны, треки, иллюстрации */
+  --bg-warm-rgb: 245, 242, 239;
+  --white: #ffffff; /* карточки-листы, блики стекла */
+  --white-rgb: 255, 255, 255;
+
+  /* ── Текст (тёплая нейтральная шкала) ────────────────────── */
+  --ink: #0d0c0c; /* основной текст, тёмные кнопки, редакционные линейки */
+  --ink-rgb: 13, 12, 12;
+  --ink-2: #2b2724; /* вторичный текст, лиды */
+  --muted: #5a534e; /* подписи, лейблы, мета */
+  --placeholder: #716b66; /* плейсхолдеры полей (AA на стекле формы) */
+  --ink-deep: #121a24; /* дисплейный заголовок Hero (холодный) */
+  --on-dark: var(--white); /* текст и иконки на тёмном */
+
+  /* ── Линии ───────────────────────────────────────────────── */
+  --line: rgba(var(--ink-rgb), 0.1); /* разделители, обводки чипов и листов */
+  --rule: #9ea9b4; /* холодная линейка мета-строки Hero */
+
+  /* ── Бренд и акценты (холодная база: navy → accent; тёплый CTA и сигнал: orange) */
+  --navy: #1d3a5c; /* смысловые выделения в заголовках (em) */
+  --accent: #3b6e96; /* интерактив: ссылки, фокус, активные, номера, иконки */
   --accent-rgb: 59, 110, 150;
+  --accent-soft: #b9d6ec; /* выбранные чипы, холодные свечения стекла, ореол фокуса */
   --accent-soft-rgb: 185, 214, 236;
-  --navy: #1d3a5c;
-  --red: #c2413b;
-  --red-hover: #962232;
-  --red-tint: #f6e4e6;
-  --red-rgb: 176, 41, 58;
-  --alert: #a2453d;
-  --alert-tint: #f7e9e6;
-  --page: #f3f7fb;
-  --page-mid: #edf3f9;
-  --shade-rgb: 18, 38, 58;
-  --dark-glass-rgb: 18, 30, 44;
-  --blob-1-rgb: 190, 218, 240;
-  --blob-2-rgb: 160, 196, 226;
-  --blob-warm-rgb: 240, 214, 208;
-  --rim-warm-rgb: 236, 200, 194;
-  --on-dark: #ffffff;
+  --accent-tint: #e7f1f9; /* фон иконок-бейджей */
+  --orange: #f7931e; /* сигнал, только графика: подчёркивание Hero, галочки */
+  --orange-soft: #fbc483; /* тёплый CTA: «пузырь» стрелки в кнопке, свечение тёмных кнопок (orange + 45% белого) */
+  --orange-soft-rgb: 251, 196, 131;
+  --orange-ink: #9a5400; /* сигнал в тексте: сроки, дедлайны */
+  --orange-tint: #fef2e4; /* фон сигнальных плашек */
+
+  /* ── Состояния ───────────────────────────────────────────── */
+  --alert: #a2453d; /* только ошибки валидации */
+  --focus-ring: var(--accent);
+  --btn-bg: var(--ink);
+  --btn-bg-hover: var(--ink-2);
+  --field-bg: rgba(var(--white-rgb), 0.28);
+  --field-bg-focus: rgba(var(--white-rgb), 0.5);
+  --field-glow: rgba(var(--accent-soft-rgb), 0.4);
+
+  /* ── Атмосфера и стекло ──────────────────────────────────── */
+  --shade-rgb: 18, 38, 58; /* холодные тени */
+  --dark-glass-rgb: 18, 30, 44; /* тёмное стекло (FAB) */
+  --glow-blue-rgb: 160, 196, 226; /* глубокое пятно подложки */
+  --glow-warm-rgb: 240, 214, 208; /* тёплое пятно подложки и кромка стекла */
   --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --wix: var(--sans);
@@ -40,18 +57,18 @@
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --lg-fill: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.26),
-    rgba(255, 255, 255, 0.05) 45%,
-    rgba(255, 255, 255, 0.14)
+    rgba(var(--white-rgb), 0.26),
+    rgba(var(--white-rgb), 0.05) 45%,
+    rgba(var(--white-rgb), 0.14)
   );
   --lg-blur: 40px;
   --lg-sat: 200%;
   --lg-rim:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
-    inset 1px 0 0 rgba(255, 255, 255, 0.35),
-    inset -1px 0 0 rgba(255, 255, 255, 0.2),
-    inset 0 18px 30px -26px rgba(255, 255, 255, 0.75),
+    inset 0 1px 0 rgba(var(--white-rgb), 0.95),
+    inset 0 -1px 0 rgba(var(--white-rgb), 0.45),
+    inset 1px 0 0 rgba(var(--white-rgb), 0.35),
+    inset -1px 0 0 rgba(var(--white-rgb), 0.2),
+    inset 0 18px 30px -26px rgba(var(--white-rgb), 0.75),
     inset 0 -18px 30px -24px rgba(var(--accent-rgb), 0.4);
   --lg-shadow:
     0 16px 36px -24px rgba(var(--shade-rgb), 0.35),
@@ -74,7 +91,7 @@ html {
 }
 body {
   margin: 0;
-  background: var(--page);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 17px;
@@ -128,7 +145,7 @@ ol {
   padding: 8px 12px;
 }
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
 .label {
@@ -167,7 +184,7 @@ ol {
   align-items: center;
   gap: 14px;
   padding: 18px 26px;
-  background: var(--ink);
+  background: var(--btn-bg);
   color: var(--on-dark);
   text-decoration: none;
   font-size: 15px;
@@ -179,7 +196,7 @@ ol {
     transform 0.4s var(--lg-spring);
 }
 .btn:hover {
-  background: var(--ink-hover);
+  background: var(--btn-bg-hover);
   gap: 20px;
 }
 .btn > span[aria-hidden] {
@@ -189,9 +206,32 @@ ol {
   height: 28px;
   margin: -6px -12px -6px 0;
   border-radius: 50%;
-  background: var(--accent-soft);
+  background: var(--orange-soft);
   color: var(--ink);
   transition: background 0.3s var(--ease);
+}
+/* Единая иконка-стрелка (шеврон) */
+.ico-arrow {
+  display: block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+.ico-arrow-ext {
+  display: inline-block;
+  vertical-align: -0.1em;
+}
+.ico-arrow-ext .ico-arrow {
+  width: 0.85em;
+  height: 0.85em;
+  transform: rotate(-45deg);
+}
+.ico-arrow--left {
+  transform: scaleX(-1);
+}
+.btn > span[aria-hidden] .ico-arrow {
+  width: 14px;
+  height: 14px;
 }
 .btn:hover > span[aria-hidden] {
   background: var(--white);
@@ -244,9 +284,9 @@ ol {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    var(--cool) 0%,
-    var(--page-mid) 45%,
-    var(--warm) 100%
+    var(--bg-top) 0%,
+    var(--bg-mid) 45%,
+    var(--bg-warm) 100%
   );
 }
 .lg-backdrop i {
@@ -262,8 +302,8 @@ ol {
   top: -14vw;
   background: radial-gradient(
     circle,
-    rgba(var(--blob-1-rgb), 0.95),
-    rgba(var(--blob-1-rgb), 0) 70%
+    rgba(var(--accent-soft-rgb), 0.95),
+    rgba(var(--accent-soft-rgb), 0) 70%
   );
 }
 .lg-backdrop i:nth-child(2) {
@@ -273,8 +313,8 @@ ol {
   top: 14vh;
   background: radial-gradient(
     circle,
-    rgba(var(--blob-2-rgb), 0.85),
-    rgba(var(--blob-2-rgb), 0) 70%
+    rgba(var(--glow-blue-rgb), 0.85),
+    rgba(var(--glow-blue-rgb), 0) 70%
   );
   animation-duration: 32s;
   animation-delay: -8s;
@@ -286,8 +326,8 @@ ol {
   bottom: -16vw;
   background: radial-gradient(
     circle,
-    rgba(var(--blob-warm-rgb), 0.9),
-    rgba(var(--blob-warm-rgb), 0) 70%
+    rgba(var(--glow-warm-rgb), 0.9),
+    rgba(var(--glow-warm-rgb), 0) 70%
   );
   animation-duration: 36s;
 }
@@ -340,13 +380,13 @@ ol {
   background:
     radial-gradient(
       180px 120px at var(--mx, 22%) var(--my, 0%),
-      rgba(255, 255, 255, 0.7),
-      rgba(255, 255, 255, 0) 70%
+      rgba(var(--white-rgb), 0.7),
+      rgba(var(--white-rgb), 0) 70%
     ),
     radial-gradient(
       120% 70% at 30% -18%,
-      rgba(255, 255, 255, 0.5),
-      rgba(255, 255, 255, 0) 55%
+      rgba(var(--white-rgb), 0.5),
+      rgba(var(--white-rgb), 0) 55%
     );
   opacity: 0.6;
   transition: opacity 0.4s;
@@ -365,11 +405,11 @@ ol {
   pointer-events: none;
   background: linear-gradient(
     145deg,
-    #fff,
-    rgba(255, 255, 255, 0.1) 35%,
+    var(--white),
+    rgba(var(--white-rgb), 0.1) 35%,
     rgba(var(--accent-soft-rgb), 0.75) 62%,
-    rgba(var(--rim-warm-rgb), 0.6) 80%,
-    rgba(255, 255, 255, 0.9)
+    rgba(var(--glow-warm-rgb), 0.6) 80%,
+    rgba(var(--white-rgb), 0.9)
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -384,35 +424,35 @@ ol {
   --lg-fill: linear-gradient(
     135deg,
     rgba(var(--dark-glass-rgb), 0.7),
-    rgba(13, 12, 12, 0.56)
+    rgba(var(--ink-rgb), 0.56)
   );
-  color: #fff;
+  color: var(--on-dark);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(var(--white-rgb), 0.4),
+    inset 0 -1px 0 rgba(var(--white-rgb), 0.12),
+    inset 0 0 0 1px rgba(var(--white-rgb), 0.08),
     var(--lg-shadow);
 }
 .lg--dark::before {
   background:
     radial-gradient(
       150px 100px at var(--mx, 22%) var(--my, 0%),
-      rgba(var(--accent-soft-rgb), 0.5),
-      rgba(var(--accent-soft-rgb), 0) 70%
+      rgba(var(--orange-soft-rgb), 0.45),
+      rgba(var(--orange-soft-rgb), 0) 70%
     ),
     radial-gradient(
       120% 70% at 30% -18%,
-      rgba(255, 255, 255, 0.22),
-      rgba(255, 255, 255, 0) 55%
+      rgba(var(--white-rgb), 0.22),
+      rgba(var(--white-rgb), 0) 55%
     );
 }
 .lg--dark::after {
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.65),
-    rgba(255, 255, 255, 0.05) 40%,
+    rgba(var(--white-rgb), 0.65),
+    rgba(var(--white-rgb), 0.05) 40%,
     rgba(var(--accent-soft-rgb), 0.55) 75%,
-    rgba(255, 255, 255, 0.3)
+    rgba(var(--white-rgb), 0.3)
   );
 }
 .lg-refract :is(.lg-fab, .btn.lg) {
@@ -429,6 +469,28 @@ ol {
 }
 .btn.lg:hover {
   transform: translateY(-1px);
+}
+.btn.lg > span[aria-hidden] {
+  background: var(--accent-soft);
+}
+.btn.lg.lg--dark > span[aria-hidden] {
+  background: var(--orange-soft);
+}
+.btn.lg:hover > span[aria-hidden] {
+  background: var(--white);
+}
+.btn.lg.lg--dark::before {
+  background:
+    radial-gradient(
+      150px 100px at var(--mx, 22%) var(--my, 0%),
+      rgba(var(--orange-soft-rgb), 0.45),
+      rgba(var(--orange-soft-rgb), 0) 70%
+    ),
+    radial-gradient(
+      120% 70% at 30% -18%,
+      rgba(var(--white-rgb), 0.22),
+      rgba(var(--white-rgb), 0) 55%
+    );
 }
 
 .lg-nav {
@@ -506,15 +568,15 @@ ol {
     opacity 0.28s ease;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.6),
-    rgba(255, 255, 255, 0.15)
+    rgba(var(--white-rgb), 0.6),
+    rgba(var(--white-rgb), 0.15)
   );
   -webkit-backdrop-filter: blur(4px) saturate(220%) brightness(1.06);
   backdrop-filter: blur(4px) saturate(220%) brightness(1.06);
   box-shadow:
-    inset 0 1px 0 #fff,
-    inset 0 -1px 0 rgba(255, 255, 255, 0.6),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 1px 0 var(--white),
+    inset 0 -1px 0 rgba(var(--white-rgb), 0.6),
+    inset 0 0 0 1px rgba(var(--white-rgb), 0.5),
     inset 0 -6px 12px -8px rgba(var(--accent-rgb), 0.55),
     0 6px 16px -8px rgba(var(--shade-rgb), 0.3);
 }
@@ -690,7 +752,7 @@ ol {
   --hp-out3: cubic-bezier(0.215, 0.61, 0.355, 1);
   --hp-out4: cubic-bezier(0.165, 0.84, 0.44, 1);
   --hp-draw: cubic-bezier(0.22, 1, 0.36, 1);
-  --hp-line: var(--red);
+  --hp-line: var(--orange);
   --hp-line-w: 2px;
   --hp-line-gap: 1px;
   --hp-delay: 0.55s;
@@ -703,7 +765,7 @@ ol {
   font-size: clamp(14px, 1.05vw, 15px);
   line-height: 1.6;
   color: var(--muted);
-  background: var(--lg-fill), rgba(255, 255, 255, 0.42);
+  background: var(--lg-fill), rgba(var(--white-rgb), 0.42);
   border-radius: clamp(22px, 2vw, 26px);
   padding: clamp(20px, 2.2vw, 28px) clamp(22px, 2.6vw, 32px);
   border: none;
@@ -742,32 +804,6 @@ ol {
 .hero__person.hp-js > :not(b):not(strong) {
   text-decoration: none;
 }
-/* HP-DEMO: временное сравнение акцентов, удалить после выбора цвета */
-.hp-demo {
-  align-self: stretch;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: 44px 20px;
-  margin: 72px 0 40px;
-}
-.hp-demo .hero__person {
-  margin: 0;
-}
-.hp-demo .hero__person::after {
-  content: attr(data-hp-name);
-  position: absolute;
-  left: 4px;
-  bottom: calc(100% + 10px);
-  font:
-    500 11px/1 ui-monospace,
-    Menlo,
-    Consolas,
-    monospace;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--hp-line);
-}
-/* /HP-DEMO */
 .hp-lines {
   position: absolute;
   inset: 0;
@@ -903,13 +939,13 @@ ol {
 
 .vm__card,
 .vd__sheet {
-  background: rgba(255, 255, 255, 0.32);
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: rgba(var(--white-rgb), 0.32);
+  border: 1px solid rgba(var(--white-rgb), 0.75);
   border-radius: 18px;
   -webkit-backdrop-filter: blur(6px) saturate(180%);
   backdrop-filter: blur(6px) saturate(180%);
   box-shadow:
-    inset 0 1px 0 #fff,
+    inset 0 1px 0 var(--white),
     0 10px 24px -16px rgba(var(--shade-rgb), 0.3);
 }
 .visual-map {
@@ -953,7 +989,7 @@ ol {
 .vm__bar {
   height: 6px;
   width: var(--w);
-  background: var(--bg-2);
+  background: var(--bg-warm);
   position: relative;
   overflow: hidden;
 }
@@ -989,7 +1025,7 @@ ol {
 }
 .vd__sheet--3 {
   transform: translate(10%, -6%) rotate(5deg);
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(var(--white-rgb), 0.16);
 }
 .vd__sheet--2 {
   transform: translate(5%, -3%) rotate(2deg);
@@ -1032,7 +1068,7 @@ ol {
   height: 24px;
   overflow: visible;
   fill: none;
-  stroke: var(--red);
+  stroke: var(--orange);
   stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -1145,12 +1181,12 @@ ol {
   border-radius: 22px;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.5),
-    rgba(255, 255, 255, 0.12)
+    rgba(var(--white-rgb), 0.5),
+    rgba(var(--white-rgb), 0.12)
   );
   box-shadow:
-    inset 0 1px 0 #fff,
-    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+    inset 0 1px 0 var(--white),
+    inset 0 0 0 1px rgba(var(--white-rgb), 0.45),
     0 8px 20px -14px rgba(var(--shade-rgb), 0.35);
   transform: scale(0.96);
   opacity: 0;
@@ -1191,6 +1227,9 @@ ol {
   opacity: 0;
   transform: translate(-8px, 8px);
   transition: 0.4s var(--ease);
+}
+.dir__arrow .ico-arrow {
+  transform: rotate(-45deg);
 }
 .dir:hover .dir__arrow {
   opacity: 1;
@@ -1266,16 +1305,16 @@ ol {
   position: relative;
   aspect-ratio: 1202 / 872;
   border-radius: 22px;
-  background: rgba(245, 242, 239, 0.72);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+  background: rgba(var(--bg-warm-rgb), 0.72);
+  box-shadow: inset 0 0 0 1px rgba(var(--white-rgb), 0.7);
   container-type: inline-size;
   overflow: hidden;
 }
 .rd-sheet {
   position: absolute;
   border-radius: 3.4cqw;
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid #e3e3e3;
+  background: rgba(var(--white-rgb), 0.86);
+  border: 1px solid var(--line);
   transition: transform 0.6s var(--lg-spring);
 }
 .rd-sheet--3 {
@@ -1283,14 +1322,14 @@ ol {
   right: 18.4%;
   top: 12.4%;
   height: 20%;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(var(--white-rgb), 0.5);
 }
 .rd-sheet--2 {
   left: 13.9%;
   right: 13.9%;
   top: 14.8%;
   height: 20%;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(var(--white-rgb), 0.7);
 }
 .rd-sheet--1 {
   left: 9%;
@@ -1301,7 +1340,7 @@ ol {
   grid-template-columns: 38% 1fr;
   gap: 6.3cqw;
   padding: 2.2cqw;
-  background: #fff;
+  background: var(--white);
   box-shadow: 0 2.4cqw 5cqw -3cqw rgba(var(--shade-rgb), 0.25);
 }
 .radar-card:hover .rd-sheet--3 {
@@ -1334,12 +1373,12 @@ ol {
 }
 .is-deck .rd-sheet[data-pos="0"] {
   z-index: 4;
-  background: #fff;
+  background: var(--white);
   box-shadow: 0 2.4cqw 5cqw -3cqw rgba(var(--shade-rgb), 0.25);
 }
 .is-deck .rd-sheet[data-pos="1"] {
   z-index: 3;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(var(--white-rgb), 0.7);
   transform: translateY(-2cqw) scale(0.88);
 }
 .is-deck .rd-sheet:not([data-pos="0"]) {
@@ -1351,7 +1390,7 @@ ol {
 }
 .is-deck .rd-sheet:not([data-pos="0"]):not([data-pos="1"]) {
   z-index: 2;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(var(--white-rgb), 0.5);
   transform: translateY(-3.7cqw) scale(0.77);
 }
 .is-deck .rd-sheet:not([data-pos="0"]):not([data-pos="1"]):not([data-pos="2"]) {
@@ -1375,12 +1414,12 @@ ol {
   0% {
     z-index: 5;
     transform: none;
-    background-color: #fff;
+    background-color: var(--on-dark);
   }
   48% {
     z-index: 5;
     transform: translateY(-4cqw) rotateX(88deg);
-    background-color: #fff;
+    background-color: var(--on-dark);
   }
   52% {
     z-index: 0;
@@ -1390,11 +1429,12 @@ ol {
   100% {
     z-index: 0;
     transform: translateY(-3.7cqw) scale(0.77);
-    background-color: rgba(255, 255, 255, 0.5);
+    background-color: rgba(var(--white-rgb), 0.5);
     box-shadow: none;
     opacity: 0;
   }
 }
+/* .rd-photo — имитация размытого фото в иллюстрации; цвета изображения, не UI-токены */
 .rd-photo {
   position: relative;
   overflow: hidden;
@@ -1434,7 +1474,7 @@ ol {
   font-size: 4.4cqw;
   font-weight: 400;
   letter-spacing: -0.03em;
-  color: #fff;
+  color: var(--on-dark);
 }
 .rd-info {
   display: flex;
@@ -1468,7 +1508,7 @@ ol {
   font-size: 1.85cqw;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #6f6a66;
+  color: var(--muted);
 }
 .rd-info__rows div {
   display: flex;
@@ -1480,7 +1520,7 @@ ol {
   white-space: nowrap;
 }
 .rd-info__rows .is-alert {
-  color: var(--red);
+  color: var(--orange-ink);
   font-weight: 600;
 }
 .rd-ping {
@@ -1491,8 +1531,8 @@ ol {
   margin-top: auto;
   padding: 1cqw 1.8cqw;
   border-radius: 999px;
-  background: var(--alert-tint);
-  color: var(--alert);
+  background: var(--orange-tint);
+  color: var(--orange-ink);
   font-size: 1.8cqw;
   font-weight: 500;
   white-space: nowrap;
@@ -1616,7 +1656,9 @@ ol {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  font-size: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
   cursor: pointer;
 }
 .arrow:disabled {
@@ -1673,7 +1715,7 @@ ol {
   overflow: hidden;
   aspect-ratio: 9 / 16;
   border-radius: 28px;
-  background: var(--bg-2);
+  background: var(--bg-warm);
 }
 .reel--skeleton::after {
   content: "";
@@ -1682,7 +1724,7 @@ ol {
   background: linear-gradient(
     100deg,
     transparent 30%,
-    #fbfaf8 50%,
+    rgba(var(--white-rgb), 0.6) 50%,
     transparent 70%
   );
   transform: translateX(-100%);
@@ -1702,7 +1744,7 @@ ol {
   aspect-ratio: 9 / 16;
   overflow: hidden;
   border-radius: 28px;
-  background: var(--bg-2);
+  background: var(--bg-warm);
 }
 .reel__media img,
 .reel__media video {
@@ -1727,12 +1769,12 @@ ol {
   display: grid;
   place-items: center;
   z-index: 2;
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(var(--white-rgb), 0.28);
   -webkit-backdrop-filter: blur(8px) saturate(200%);
   backdrop-filter: blur(8px) saturate(200%);
   box-shadow:
-    inset 0 1px 0 #fff,
-    inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    inset 0 1px 0 var(--white),
+    inset 0 0 0 1px rgba(var(--white-rgb), 0.5);
   transition: opacity 0.3s;
 }
 .reel__play svg {
@@ -1781,14 +1823,14 @@ ol {
   border-radius: 24px;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.3),
-    rgba(255, 255, 255, 0.06)
+    rgba(var(--white-rgb), 0.3),
+    rgba(var(--white-rgb), 0.06)
   );
   -webkit-backdrop-filter: blur(8px) saturate(180%);
   backdrop-filter: blur(8px) saturate(180%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+    inset 0 1px 0 rgba(var(--white-rgb), 0.9),
+    inset 0 0 0 1px rgba(var(--white-rgb), 0.4);
 }
 .reels__ghosts i:nth-child(even) {
   transform: translateY(24px);
@@ -1970,10 +2012,10 @@ ol {
   padding: 15px 18px;
   border: 0;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.28);
+  background: var(--field-bg);
   box-shadow:
     inset 0 1px 3px rgba(var(--shade-rgb), 0.14),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    inset 0 0 0 1px rgba(var(--white-rgb), 0.7);
   transition:
     box-shadow 0.25s,
     background 0.25s;
@@ -1985,14 +2027,14 @@ ol {
   min-height: 140px;
 }
 .lead ::placeholder {
-  color: rgba(13, 12, 12, 0.28);
+  color: var(--placeholder);
 }
 .lead input:focus,
 .lead textarea:focus {
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--field-bg-focus);
   box-shadow:
-    inset 0 0 0 1.5px var(--accent),
-    0 0 0 4px rgba(var(--accent-soft-rgb), 0.4);
+    inset 0 0 0 1.5px var(--focus-ring),
+    0 0 0 4px var(--field-glow);
 }
 .lead :user-invalid {
   box-shadow: inset 0 0 0 1.5px var(--alert);
@@ -2147,7 +2189,7 @@ ol {
   color: transparent;
   background: linear-gradient(
     180deg,
-    rgba(13, 12, 12, 0.9),
+    rgba(var(--ink-rgb), 0.9),
     rgba(var(--accent-rgb), 0.55)
   );
   -webkit-background-clip: text;
@@ -2273,7 +2315,7 @@ ol {
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    color: #fff;
+    color: var(--on-dark);
   }
   .lg-fab svg {
     width: 26px;
@@ -2318,7 +2360,7 @@ ol {
     -webkit-tap-highlight-color: transparent;
   }
   .lg-nav__toggle:focus-visible {
-    outline: 1.5px solid var(--accent);
+    outline: 1.5px solid var(--focus-ring);
     outline-offset: -4px;
     border-radius: 50%;
   }
@@ -2380,7 +2422,7 @@ ol {
     padding: 114px 36px 120px;
     overflow: hidden auto;
     overscroll-behavior: contain;
-    background: var(--page);
+    background: var(--bg);
     opacity: 0;
     visibility: hidden;
     transition:
@@ -2691,4 +2733,50 @@ ol {
   .lg-nav__panel > * {
     transition: none !important;
   }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   РИТМ ФОНОВ (bg-rhythm)
+   Чередование: атмосферные секции на стеклянной подложке ↔ белые «листы».
+   Белые: Подход, Reels.
+   Атмосферные (без изменений): Hero, Направления + «Задать вопрос», Обо мне, Radar, Контакты, Footer.
+   ОТКАТ: убрать класс bg-rhythm у <body> в index.html
+   (или удалить этот блок целиком) — вернётся прежняя схема.
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --band-bg: #ffffff; /* фон белых секций */
+  --band-card: #f2f6fa; /* поверхность карточек на белом (из --bg, чуть светлее) */
+  --band-card-warm: #f7f4f1; /* тёплый край карточки — эхо --bg-warm */
+  --band-card-line: rgba(var(--ink-rgb), 0.07); /* контур карточек на белом */
+}
+.bg-rhythm :is(#approach, #reels) {
+  background: var(--band-bg);
+  /* фон на всю ширину окна, даже у секций с .wrap (max-width) */
+  box-shadow: 0 0 0 100vmax var(--band-bg);
+  clip-path: inset(0 -100vmax);
+
+  /* стекло на белом: подложки нет, поэтому даём карточкам мягкий тон */
+  --lg-fill: linear-gradient(
+    160deg,
+    var(--band-card) 0%,
+    var(--band-card) 60%,
+    var(--band-card-warm) 100%
+  );
+  --field-bg: rgba(var(--white-rgb), 0.75);
+  --field-bg-focus: var(--white);
+}
+/* контур + тот же внутренний блик, без новых теней */
+.bg-rhythm :is(#approach, #reels) .lg:not(.lg--dark) {
+  box-shadow:
+    inset 0 0 0 1px var(--band-card-line),
+    var(--lg-rim),
+    var(--lg-shadow);
+}
+/* тёмные кнопки на белом: плотнее, чтобы не уходили в серый */
+.bg-rhythm :is(#approach, #reels) .lg--dark {
+  --lg-fill: linear-gradient(
+    135deg,
+    rgba(var(--dark-glass-rgb), 0.92),
+    rgba(var(--ink-rgb), 0.86)
+  );
 }
